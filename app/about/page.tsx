@@ -66,7 +66,7 @@ export default function AboutPage() {
                 alt="MayaVerse Infotech — navigating the digital verse"
                 width={600}
                 height={340}
-                className="h-auto w-full max-w-2xl drop-shadow-[0_0_40px_rgba(139,92,246,0.4)]"
+                className="h-auto w-full max-w-2xl drop-shadow-[0_0_40px_rgba(0,163,255,0.35)]"
               />
             </div>
           </Reveal>

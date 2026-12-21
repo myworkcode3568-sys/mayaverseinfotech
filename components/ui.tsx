@@ -18,7 +18,7 @@ export function GlowCard({
         className="pointer-events-none absolute -inset-px z-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(400px circle at 0px 0px, rgba(139, 92, 246, 0.15), transparent 80%)",
+            "radial-gradient(400px circle at 0px 0px, rgba(0, 163, 255, 0.18), transparent 80%)",
         }}
       />
       <div className="relative z-10">{children}</div>

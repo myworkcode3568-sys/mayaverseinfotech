@@ -164,7 +164,7 @@ export default function HomePage() {
                 alt="MayaVerse crystal — digital universe visualization"
                 width={360}
                 height={220}
-                className="h-auto w-56 drop-shadow-[0_0_40px_rgba(139,92,246,0.4)] sm:w-72 md:w-80"
+                className="h-auto w-56 drop-shadow-[0_0_40px_rgba(0,163,255,0.35)] sm:w-72 md:w-80"
               />
             </div>
           </Reveal>
@@ -263,7 +263,7 @@ export default function HomePage() {
                   alt="MayaVerse digital growth visualization"
                   width={600}
                   height={300}
-                  className="h-auto w-full drop-shadow-[0_0_40px_rgba(139,92,246,0.4)]"
+                  className="h-auto w-full drop-shadow-[0_0_40px_rgba(0,163,255,0.35)]"
                 />
               </div>
             </Reveal>

@@ -33,31 +33,31 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --primary: #6d28d9;
+  --background: #f7fbff;
+  --foreground: #081321;
+  --primary: #008fe6;
   --primary-foreground: #ffffff;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #7c3aed;
-  --accent-foreground: #ffffff;
-  --border: #e4e4e7;
+  --muted: #edf4fb;
+  --muted-foreground: #5f7288;
+  --accent: #00b8f0;
+  --accent-foreground: #042033;
+  --border: #d7e5f2;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #081321;
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --primary: #a78bfa;
-  --primary-foreground: #09090b;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
-  --accent: #8b5cf6;
-  --accent-foreground: #fafafa;
-  --border: #27272a;
-  --card: #111113;
-  --card-foreground: #fafafa;
+  --background: #060c16;
+  --foreground: #eef7ff;
+  --primary: #33b8ff;
+  --primary-foreground: #04121d;
+  --muted: #0f1a29;
+  --muted-foreground: #95a9c0;
+  --accent: #00d1ff;
+  --accent-foreground: #04121d;
+  --border: #1f3148;
+  --card: #0b1422;
+  --card-foreground: #eef7ff;
 }
 
 html {

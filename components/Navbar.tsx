@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, BarChart3, ChevronDown, Globe, Menu, Palette, ShoppingCart, X } from "lucide-react";
 import { navItems, services, site } from "@/lib/site";
@@ -42,21 +42,54 @@ export default function Navbar() {
     return () => { document.body.style.overflow = prev; };
   }, [mobileOpen]);
 
+  // Hide navbar on scroll down, reveal again on scroll up.
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
+
+  useEffect(() => {
+    if (mobileOpen || megaOpen) {
+      setHidden(false);
+      lastY.current = window.scrollY;
+      return;
+    }
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > lastY.current && y > 140) {
+        setHidden(true);
+      } else if (y < lastY.current) {
+        setHidden(false);
+      }
+      lastY.current = y;
+    };
+    lastY.current = window.scrollY;
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [mobileOpen, megaOpen]);
+
   const linkCls = (active: boolean) =>
-    `relative inline-flex items-center rounded-lg px-3 py-2 text-[15px] font-medium transition-colors ${
-      active ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+    `inline-flex items-center rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors ${
+      active
+        ? "bg-[var(--foreground)] font-semibold text-[var(--background)]"
+        : "text-[var(--muted-foreground)] hover:bg-[var(--section)] hover:text-[var(--foreground)]"
     }`;
 
-  const activeBar = (active: boolean) =>
-    active ? <span className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-[var(--accent-text)]" aria-hidden="true" /> : null;
-
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)] bg-[var(--background)]/90 backdrop-blur">
-      <div className="mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between gap-4 px-5 lg:px-8">
+    <motion.header
+      animate={{ y: hidden ? "-100%" : "0%" }}
+      transition={reduce ? { duration: 0 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      inert={hidden || undefined}
+      className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)] bg-[var(--background)]/90 backdrop-blur"
+    >
+      <div className="mx-auto flex h-[76px] w-full max-w-[1200px] items-center justify-between gap-4 px-5 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center" aria-label="MayaVerse Infotech home">
-          <span className="inline-flex items-center rounded-full bg-[#141417] px-3.5 py-1.5">
-            <Image src="/mayaverse_logo.png" alt="MayaVerse Infotech" width={180} height={48} priority className="h-7 w-auto" />
-          </span>
+          <Image
+            src="/mayaverse_logo.png"
+            alt="MayaVerse Infotech"
+            width={240}
+            height={64}
+            priority
+            className="h-11 w-auto [filter:drop-shadow(0_0_1.5px_rgba(20,20,23,0.45))] lg:h-12"
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
@@ -66,19 +99,18 @@ export default function Navbar() {
               return (
                 <div
                   key={item.label}
-                  className="relative flex items-center"
+                  className={`relative flex items-center rounded-full transition-colors ${
+                    active ? "bg-[var(--foreground)] font-semibold text-[var(--background)]" : "text-[var(--muted-foreground)] hover:bg-[var(--section)] hover:text-[var(--foreground)]"
+                  }`}
                   onMouseEnter={() => setMegaOpen(true)}
                   onMouseLeave={() => setMegaOpen(false)}
                 >
-                  <Link href="/services" className={`${linkCls(active)} pr-1`}>
-                    <span className="relative">
-                      Services
-                      {activeBar(active)}
-                    </span>
+                  <Link href="/services" className="px-3.5 py-2 text-[15px] font-medium">
+                    Services
                   </Link>
                   <button
                     type="button"
-                    className="inline-flex h-8 w-6 items-center justify-center text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+                    className="inline-flex h-8 w-6 items-center justify-center opacity-70 transition-opacity hover:opacity-100"
                     aria-expanded={megaOpen}
                     aria-haspopup="true"
                     aria-label="Toggle services menu"
@@ -137,7 +169,6 @@ export default function Navbar() {
             return (
               <Link key={item.href} href={item.href} className={linkCls(active)}>
                 {item.label}
-                {activeBar(active)}
               </Link>
             );
           })}
@@ -221,7 +252,7 @@ export default function Navbar() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`py-3.5 text-base font-medium ${active ? "text-[var(--accent-text)]" : "text-[var(--foreground)]"}`}
+                      className={`rounded-xl px-3 py-3 text-base font-medium ${active ? "bg-[var(--section)] font-semibold text-[var(--accent-text)]" : "text-[var(--foreground)]"}`}
                     >
                       {item.label}
                     </Link>
@@ -241,6 +272,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, CheckCircle2, Loader2, Mail, Phone } from "lucide-react";
+import { useRef, useState } from "react";
+import { CheckCircle2, Mail, Phone } from "lucide-react";
 import { site } from "@/lib/site";
+import FoldSend from "@/components/FoldSend";
 
 const services = [
   "E-Commerce Growth & Marketplace Management",
@@ -66,30 +67,58 @@ export default function ContactForm() {
     setErrors((p) => { const n = { ...p }; delete n[key]; return n; });
   }
 
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  const inFlight = useRef(false);
+
+  // Validates and sends the enquiry. Throws on validation/server/network
+  // failure so FoldSend shows its retry state; resolving means "sent",
+  // and the success panel appears via FoldSend's onSuccess (after flight).
+  async function submitEnquiry(): Promise<void> {
+    if (inFlight.current) throw new Error("already sending");
     setServerMsg("");
     const next = validate(values);
     setErrors(next);
-    if (Object.keys(next).length > 0) return;
+    if (Object.keys(next).length > 0) throw new Error("Please fix the highlighted fields.");
+    inFlight.current = true;
     setStatus("submitting");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
+      let res: Response;
+      try {
+        res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(values),
+        });
+      } catch {
+        setStatus("error");
+        setServerMsg("Network error. Please check your connection and try again.");
+        throw new Error("Network error. Please check your connection and try again.");
+      }
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
+        const msg = data?.error || "Something went wrong. Please try again or email us directly.";
         setStatus("error");
-        setServerMsg(data?.error || "Something went wrong. Please try again or email us directly.");
-        return;
+        setServerMsg(msg);
+        throw new Error(msg);
       }
-      setStatus("success");
-      setValues(initial);
+    } finally {
+      inFlight.current = false;
+    }
+  }
+
+  function handleSuccess() {
+    setStatus("success");
+    setValues(initial);
+    setErrors({});
+  }
+
+  // Enter-key submission path (FoldSend click path uses onSend/onSuccess).
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    try {
+      await submitEnquiry();
+      handleSuccess();
     } catch {
-      setStatus("error");
-      setServerMsg("Network error. Please check your connection and try again.");
+      /* FoldSend retry state + field/server errors already shown */
     }
   }
 
@@ -107,7 +136,7 @@ export default function ContactForm() {
           <button type="button" onClick={() => { setStatus("idle"); setServerMsg(""); }} className="btn-secondary">
             Send another message
           </button>
-          <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 px-1 py-3 text-sm font-medium text-[#cfd5e2] hover:text-[var(--foreground)]">
+          <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 px-1 py-3 text-sm font-medium text-[var(--foreground-2)] hover:text-[var(--foreground)]">
             <Mail className="h-4 w-4" /> Email us directly
           </a>
         </div>
@@ -156,7 +185,7 @@ export default function ContactForm() {
       </div>
 
       {status === "error" && serverMsg && (
-        <div className="rounded-xl border border-red-400/20 bg-red-400/[0.06] px-4 py-3 text-sm text-red-300" role="alert">
+        <div className="rounded-xl border border-red-400/30 bg-red-400/[0.08] px-4 py-3 text-sm text-red-700 dark:text-red-300" role="alert">
           {serverMsg}{" "}
           <a href={`mailto:${site.email}`} className="underline underline-offset-2">Email us directly</a>.
         </div>
@@ -166,13 +195,21 @@ export default function ContactForm() {
         <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
           By submitting, you agree to be contacted about your enquiry. No spam.
         </p>
-        <button type="submit" disabled={status === "submitting"} className="btn-primary disabled:cursor-not-allowed disabled:opacity-70">
-          {status === "submitting" ? (
-            <><Loader2 className="h-4 w-4 animate-spin" /><span>Sending...</span></>
-          ) : (
-            <><span>Send enquiry</span><ArrowRight className="h-4 w-4" /></>
-          )}
-        </button>
+        <FoldSend
+          onSend={submitEnquiry}
+          onSuccess={handleSuccess}
+          label="Send enquiry"
+          pendingLabel="Sending"
+          successLabel="Sent"
+          retryLabel="Try again"
+          background="var(--foreground)"
+          color="var(--background)"
+          successColor="#22C55E"
+          errorColor="#f87171"
+          width={190}
+          height={52}
+          radius={26}
+        />
       </div>
 
       <div className="flex flex-wrap gap-x-5 gap-y-2 pt-5 text-xs text-[var(--muted-foreground)]">

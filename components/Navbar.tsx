@@ -1,135 +1,243 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, BarChart3, ChevronDown, Globe, Menu, Palette, ShoppingCart, X } from "lucide-react";
+import { navItems, services, site } from "@/lib/site";
+import ThemeToggle from "@/components/ThemeToggle";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
-  { href: "/platforms", label: "Platforms" },
-  { href: "/careers", label: "Careers" },
-  { href: "/contact", label: "Contact" },
-];
+const serviceAnchors: Record<string, string> = {
+  "ecommerce-growth": "/services#ecommerce",
+  "website-development": "/services#web",
+  "performance-marketing": "/services#marketing",
+  "creative-brand-design": "/services#creative",
+};
 
-function ThemeToggle() {
-  const [dark, setDark] = useState(true);
+const serviceIcons = [ShoppingCart, Globe, BarChart3, Palette];
 
-  useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    const isDark = stored ? stored === "dark" : true;
-    setDark(isDark);
-    document.documentElement.classList.toggle("dark", isDark);
-  }, []);
-
-  const toggle = () => {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label="Toggle theme"
-      className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-muted"
-    >
-      {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-    </button>
-  );
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(href + "/");
 }
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setMobileOpen(false);
+    setMegaOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [mobileOpen]);
+
+  const linkCls = (active: boolean) =>
+    `relative inline-flex items-center rounded-lg px-3 py-2 text-[15px] font-medium transition-colors ${
+      active ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+    }`;
+
+  const activeBar = (active: boolean) =>
+    active ? <span className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-[var(--accent-text)]" aria-hidden="true" /> : null;
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-xl">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center" aria-label="MayaVerse Infotech home">
-          <Image
-            src="/mayaverse_logo.png"
-            alt="MayaVerse Infotech"
-            width={160}
-            height={40}
-            className="h-8 w-auto sm:h-9"
-            priority
-          />
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)] bg-[var(--background)]/90 backdrop-blur">
+      <div className="mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between gap-4 px-5 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center" aria-label="MayaVerse Infotech home">
+          <span className="inline-flex items-center rounded-full bg-[#141417] px-3.5 py-1.5">
+            <Image src="/mayaverse_logo.png" alt="MayaVerse Infotech" width={180} height={48} priority className="h-7 w-auto" />
+          </span>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
-          {links.map((link) => {
-            const active = pathname === link.href;
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+          {navItems.filter((i) => i.label !== "Contact" && i.label !== "Insights").map((item) => {
+            const active = isActive(pathname, item.href);
+            if (item.label === "Services") {
+              return (
+                <div
+                  key={item.label}
+                  className="relative flex items-center"
+                  onMouseEnter={() => setMegaOpen(true)}
+                  onMouseLeave={() => setMegaOpen(false)}
+                >
+                  <Link href="/services" className={`${linkCls(active)} pr-1`}>
+                    <span className="relative">
+                      Services
+                      {activeBar(active)}
+                    </span>
+                  </Link>
+                  <button
+                    type="button"
+                    className="inline-flex h-8 w-6 items-center justify-center text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+                    aria-expanded={megaOpen}
+                    aria-haspopup="true"
+                    aria-label="Toggle services menu"
+                    onClick={() => setMegaOpen((v) => !v)}
+                    onFocus={() => setMegaOpen(true)}
+                  >
+                    <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${megaOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                  </button>
+
+                  <AnimatePresence>
+                    {megaOpen && (
+                      <motion.div
+                        initial={reduce ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        className="fixed left-1/2 top-[52px] w-[760px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3"
+                      >
+                        <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--card)] shadow-[0_24px_60px_-20px_rgba(20,20,23,0.35)]">
+                        <div className="flex items-center justify-between px-5 py-3">
+                          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">Services</p>
+                          <Link href="/services" className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-text)] hover:text-[var(--foreground)]">
+                            View all services
+                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                          </Link>
+                        </div>
+                        <div className="grid grid-cols-4">
+                          {services.map((s, i) => {
+                            const Icon = serviceIcons[i];
+                            const blurb = navItems.find((n) => n.label === "Services")?.children?.[i]?.description ?? s.short;
+                            return (
+                              <Link
+                                key={s.slug}
+                                href={serviceAnchors[s.slug]}
+                                className="group flex flex-col gap-3 p-5 transition-colors hover:bg-[var(--section)] [&:not(:last-child)]:border-r [&:not(:last-child)]:border-[var(--line)]"
+                              >
+                                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-text)]/10 text-[var(--accent-text)] transition-colors group-hover:bg-[var(--accent-text)] group-hover:text-white">
+                                  <Icon className="h-5 w-5" aria-hidden="true" />
+                                </span>
+                                <span>
+                                  <span className="block text-sm font-semibold leading-snug text-[var(--foreground)]">{s.title}</span>
+                                  <span className="mt-1.5 block text-xs leading-relaxed text-[var(--muted-foreground)]">{blurb}</span>
+                                </span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            }
+
             return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                  active
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {link.label}
-                {active && (
-                  <span className="absolute inset-x-1 -bottom-[calc(0.5rem+1px)] h-0.5 rounded-full bg-primary" />
-                )}
+              <Link key={item.href} href={item.href} className={linkCls(active)}>
+                {item.label}
+                {activeBar(active)}
               </Link>
             );
           })}
-        </div>
+        </nav>
 
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-          <Link
-            href="/contact"
-            className="hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-shadow hover:shadow-lg hover:shadow-primary/25 sm:inline-flex"
-          >
-            Let&apos;s Scale
+        <div className="flex items-center gap-3 sm:gap-4">
+          <Link href="/contact" className="btn-primary hidden !min-h-11 !px-5 !py-2.5 text-sm sm:inline-flex">
+            <span>Let&apos;s Talk</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
+          <ThemeToggle />
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
-            className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-muted md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--line)] text-[var(--foreground)] lg:hidden"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMobileOpen((v) => !v)}
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </nav>
+      </div>
 
       <AnimatePresence>
-        {open && (
+        {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-border bg-background md:hidden"
+            id="mobile-nav"
+            initial={reduce ? { opacity: 1 } : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="border-t border-[var(--line)] bg-[var(--card)] shadow-[0_24px_50px_-24px_rgba(20,20,23,0.3)] lg:hidden"
           >
-            <div className="flex flex-col gap-1 px-4 py-4">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`rounded-lg px-3 py-2 text-sm font-medium ${
-                    pathname === link.href
-                      ? "bg-muted text-primary"
-                      : "text-muted-foreground"
-                  }`}
-                >
-                  {link.label}
+            <nav className="mx-auto max-h-[calc(100dvh-5rem)] w-full max-w-[1200px] overflow-y-auto px-5 py-4" aria-label="Mobile navigation">
+              <div className="flex flex-col">
+                {navItems.filter((i) => i.label !== "Insights" && i.label !== "Contact").map((item) => {
+                  if (item.label === "Services") {
+                    return (
+                      <div key={item.label} className="py-1">
+                        <div className="flex items-center justify-between">
+                          <Link href="/services" className="py-3 text-base font-medium text-[var(--foreground)]">
+                            Services
+                          </Link>
+                          <button
+                            type="button"
+                            className="inline-flex h-11 w-11 items-center justify-center text-[var(--muted-foreground)]"
+                            onClick={() => setMobileServicesOpen((v) => !v)}
+                            aria-expanded={mobileServicesOpen}
+                            aria-label="Toggle services submenu"
+                          >
+                            <ChevronDown className={`h-4 w-4 transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                          </button>
+                        </div>
+                        <AnimatePresence initial={false}>
+                          {mobileServicesOpen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              className="overflow-hidden"
+                            >
+                              <div className="space-y-1 pb-3 pl-2">
+                                <Link href="/services" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-[var(--accent-text)]">
+                                  All services
+                                </Link>
+                                {services.map((s) => (
+                                  <Link key={s.slug} href={serviceAnchors[s.slug]} className="block rounded-lg px-3 py-2.5 text-sm text-[var(--foreground-2)] hover:bg-[var(--section)]">
+                                    {s.title.replace(" & Marketplace Management", "")}
+                                  </Link>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  }
+                  const active = isActive(pathname, item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`py-3.5 text-base font-medium ${active ? "text-[var(--accent-text)]" : "text-[var(--foreground)]"}`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="mt-5 grid gap-3 pb-2">
+                <Link href="/contact" className="btn-primary w-full justify-center">
+                  <span>Let&apos;s Talk</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-              ))}
-            </div>
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-secondary w-full justify-center">
+                  WhatsApp
+                </a>
+              </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>

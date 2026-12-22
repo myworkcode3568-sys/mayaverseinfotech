@@ -1,144 +1,88 @@
 import type { Metadata } from "next";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Clock, Mail, MapPin, Phone, MessageCircle } from "lucide-react";
+import { PageHero, SectionBlock } from "@/components/page";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
-import { GlowCard } from "@/components/ui";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact — MayaVerse Infotech",
-  description:
-    "Every successful brand starts with a conversation. Let's discuss your goals and scale your vision together.",
+  title: "Contact",
+  description: "Let’s build your growth story. Contact MayaVerse Infotech for marketplace growth, web development, performance marketing, and brand design.",
+  alternates: { canonical: "/contact" },
 };
-
-const info = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: "mayaverseinfotechofficial@gmail.com",
-    href: "mailto:mayaverseinfotechofficial@gmail.com",
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+91 74249 92262",
-    href: "tel:+917424992262",
-  },
-];
 
 export default function ContactPage() {
   return (
     <>
-      <section className="relative overflow-hidden py-20 sm:py-28">
-        <div className="pointer-events-none absolute -top-40 right-1/4 h-[400px] w-[400px] rounded-full bg-primary/8 blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-40 left-1/3 h-[400px] w-[400px] rounded-full bg-accent/8 blur-[120px]" />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <Reveal>
-            <span className="inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-medium tracking-wider text-primary uppercase">
-              Contact Us
-            </span>
-            <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Let&apos;s Build Your Growth Story
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Every successful brand starts with a conversation. Let&apos;s
-              discuss your goals and scale your vision together.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Contact us"
+        title={<>Let’s build your <span className="text-[var(--accent-text)]">growth story.</span></>}
+        description="Every successful brand starts with a conversation. Tell us your goals — we’ll help you map the right digital growth system."
+      />
 
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+      <SectionBlock>
+        <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:gap-10">
           <Reveal>
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Send us a message
-              </h2>
-              <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-                Fill out the form below and we&apos;ll get back to you within 24
-                hours.
-              </p>
+            <div className="rounded-[1.75rem] border border-[var(--line)] bg-[var(--card)] p-6 sm:p-8">
+              <p className="eyebrow">Send an enquiry</p>
+              <h2 className="mt-4 font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-[-0.02em] text-[var(--foreground)] sm:text-3xl">Tell us about your project</h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)]">Fill out the form and we’ll get back within 24 business hours.</p>
               <div className="mt-8">
                 <ContactForm />
               </div>
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Contact Information
-              </h2>
-              <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-                Reach out to us through any of these channels.
-              </p>
-
-              <div className="mt-8 space-y-4">
-                {info.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <a key={item.label} href={item.href}>
-                      <GlowCard className="flex items-start gap-4 p-5">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                            {item.label}
-                          </div>
-                          <div className="mt-1.5 text-sm font-medium hover:text-primary">
-                            {item.value}
-                          </div>
-                        </div>
-                      </GlowCard>
-                    </a>
-                  );
-                })}
-
-                <GlowCard className="flex items-start gap-4 p-5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <MapPin className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                      Office
+          <Reveal delay={0.08}>
+            <div className="space-y-5 lg:sticky lg:top-28">
+              <div className="rounded-[1.75rem] border border-[var(--line)] bg-[var(--card)] p-6 sm:p-7">
+                <p className="eyebrow">Contact details</p>
+                <h2 className="mt-4 font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-[-0.02em] text-[var(--foreground)]">Reach out directly</h2>
+                <div className="mt-6 space-y-4">
+                  <a href={`mailto:${site.email}`} className="flex min-w-0 items-start gap-4 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4 transition hover:border-[var(--line)]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-text)]/12 text-[var(--accent-text)]"><Mail className="h-5 w-5" /></div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold tracking-[0.14em] text-[var(--muted-foreground)] uppercase">Email</p>
+                      <p className="mt-1 break-all text-sm font-medium text-[var(--foreground)]">{site.email}</p>
                     </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                      Office No. 26, Ground Floor, Ostwal Plaza 1, Airport Road,
-                      Sundarwas Main Rd, Opp. Central Bank of India, Udaipur,
-                      Rajasthan – 313003, India
-                    </p>
+                  </a>
+                  <a href={site.phoneHref} className="flex min-w-0 items-start gap-4 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4 transition hover:border-[var(--line)]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-text)]/12 text-[var(--accent-text)]"><Phone className="h-5 w-5" /></div>
+                    <div>
+                      <p className="text-xs font-semibold tracking-[0.14em] text-[var(--muted-foreground)] uppercase">Phone</p>
+                      <p className="mt-1 text-sm font-medium text-[var(--foreground)]">{site.phone}</p>
+                    </div>
+                  </a>
+                  <div className="flex items-start gap-4 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-text)]/12 text-[var(--accent-text)]"><MapPin className="h-5 w-5" /></div>
+                    <div>
+                      <p className="text-xs font-semibold tracking-[0.14em] text-[var(--muted-foreground)] uppercase">Office</p>
+                      <p className="mt-1 text-sm leading-relaxed text-[var(--foreground-2)]">{site.addressLines.join(", ")}</p>
+                    </div>
                   </div>
-                </GlowCard>
+                  <div className="flex items-start gap-4 rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-text)]/12 text-[var(--accent-text)]"><Clock className="h-5 w-5" /></div>
+                    <div>
+                      <p className="text-xs font-semibold tracking-[0.14em] text-[var(--muted-foreground)] uppercase">Response time</p>
+                      <p className="mt-1 text-sm text-[var(--foreground-2)]">We typically respond within 24 business hours.</p>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <div className="mt-10">
-                <h3 className="text-sm font-semibold uppercase tracking-wider">
-                  Connect With Us
-                </h3>
-                <div className="mt-4 flex gap-3">
-                  <a
-                    href="https://instagram.com/mayaverseinfotech"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary"
-                  >
-                    Instagram <ArrowRight className="h-3 w-3" />
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/company/mayaverse-infotech-private-limited/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary"
-                  >
-                    LinkedIn <ArrowRight className="h-3 w-3" />
-                  </a>
+              <div className="rounded-[1.75rem] border border-[var(--line)] bg-[var(--card)] p-6">
+                <p className="text-sm font-semibold text-[var(--foreground)]">Prefer a quick chat?</p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]">Message us on WhatsApp or connect on social.</p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-secondary !min-h-11 !px-4 !py-2.5 text-sm"><MessageCircle className="h-4 w-4" />WhatsApp</a>
+                  <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2.5 text-sm font-medium text-[var(--foreground-2)] hover:bg-[var(--section)] hover:text-[var(--foreground)]">Instagram <ArrowRight className="h-4 w-4" /></a>
+                  <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2.5 text-sm font-medium text-[var(--foreground-2)] hover:bg-[var(--section)] hover:text-[var(--foreground)]">LinkedIn <ArrowRight className="h-4 w-4" /></a>
                 </div>
               </div>
             </div>
           </Reveal>
         </div>
-      </section>
+      </SectionBlock>
     </>
   );
 }

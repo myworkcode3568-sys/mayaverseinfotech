@@ -1,159 +1,68 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
-import Reveal from "@/components/Reveal";
-import { CTASection, GlowCard } from "@/components/ui";
+import { ArrowRight } from "lucide-react";
+import { PageHero, SectionBlock, CtaBand } from "@/components/page";
+import Reveal, { Stagger, StaggerItem } from "@/components/Reveal";
+import { platforms } from "@/lib/site";
+import { platformDetails } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Platforms — MayaVerse Infotech",
-  description:
-    "We build, optimize, and scale brands across the world's most powerful e-commerce platforms.",
+  title: "Platforms",
+  description: "Marketplace expertise across Amazon, Etsy, Walmart, eBay, Meesho, and Flipkart. Built for visibility, conversion, and scale.",
+  alternates: { canonical: "/platforms" },
 };
-
-const platforms = [
-  {
-    name: "Amazon",
-    logo: "/amazon_dark.svg",
-    text: "The world's largest marketplace. We maximize your visibility, conversions, and profitability on Amazon.",
-    items: [
-      "Account Management",
-      "PPC Optimization",
-      "Listing SEO",
-      "Brand Registry",
-      "International Expansion",
-    ],
-  },
-  {
-    name: "Etsy",
-    logo: "/Etsy.png",
-    text: "Stand out in the handmade and vintage marketplace with optimized listings and strategic branding.",
-    items: [
-      "Keyword Optimization",
-      "Store Branding",
-      "Conversion Optimization",
-      "Ad Strategy",
-    ],
-  },
-  {
-    name: "Walmart Marketplace",
-    logo: "/walmart.svg",
-    text: "Tap into Walmart's growing online ecosystem with compliant, optimized product listings.",
-    items: [
-      "Marketplace Onboarding",
-      "Listing Optimization",
-      "Compliance Management",
-      "Performance Strategy",
-    ],
-  },
-  {
-    name: "eBay",
-    logo: "/ebay.svg",
-    text: "Global reach with smart listing strategies and optimized shipping for maximum sales.",
-    items: [
-      "Store Setup",
-      "Listing Strategy",
-      "Global Shipping Optimization",
-      "Sales Monitoring",
-    ],
-  },
-  {
-    name: "Meesho",
-    logo: "/meesho.svg",
-    text: "India's fastest-growing social commerce platform. We help you capture this massive market.",
-    items: [
-      "Catalog Management",
-      "Competitive Pricing Strategy",
-      "Ad Optimization",
-      "Sales Growth Systems",
-    ],
-  },
-  {
-    name: "Flipkart",
-    logo: "/flipkart.svg",
-    text: "Dominate India's leading e-commerce platform with data-driven optimization.",
-    items: [
-      "Seller Account Setup",
-      "Listing SEO",
-      "Sponsored Ads",
-      "Performance Tracking",
-    ],
-  },
-];
 
 export default function PlatformsPage() {
   return (
     <>
-      <section className="relative overflow-hidden py-20 sm:py-28">
-        <div className="pointer-events-none absolute -top-40 right-1/3 h-[400px] w-[400px] rounded-full bg-primary/8 blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-40 left-1/4 h-[400px] w-[400px] rounded-full bg-accent/8 blur-[120px]" />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <Reveal>
-            <span className="inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-medium tracking-wider text-primary uppercase">
-              Platforms
-            </span>
-            <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Platforms We Scale On
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              We build, optimize, and scale brands across the world&apos;s most
-              powerful e-commerce platforms.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {platforms.map((platform, i) => (
-              <Reveal key={platform.name} scale={0.92} delay={i * 0.06}>
-                <GlowCard className="flex h-full flex-col p-6">
-                  <div className="flex h-12 items-center">
-                    {platform.logo.endsWith(".svg") ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={platform.logo}
-                        alt={`${platform.name} logo`}
-                        className="h-10 w-auto object-contain object-left"
-                      />
-                    ) : (
-                      <Image
-                        src={platform.logo}
-                        alt={`${platform.name} logo`}
-                        width={96}
-                        height={48}
-                        className="h-10 w-auto object-contain object-left"
-                      />
-                    )}
-                  </div>
-                  <h3 className="mt-4 text-xl font-semibold">{platform.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {platform.text}
-                  </p>
-                  <div className="mt-5 space-y-2.5 flex-1">
-                    {platform.items.map((item) => (
-                      <div
-                        key={item}
-                        className="flex items-center gap-3 text-sm text-muted-foreground"
-                      >
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />
-                        {item}
-                      </div>
-                    ))}
-                  </div>
-                </GlowCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CTASection
-        title="Sell on Any Platform"
-        description="Whether it's Amazon, Flipkart, or Etsy — we know how to make your brand win."
-        primary="Get Platform Strategy"
-        secondary="Explore Our Services"
+      <PageHero
+        eyebrow="Platforms"
+        title={<>We help brands grow where <span className="text-[var(--accent-text)]">customers buy.</span></>}
+        description="From global marketplaces to fast-growing commerce platforms, MayaVerse builds the strategy, structure, and execution needed to scale with confidence."
+        actions={
+          <>
+            <Link href="/contact" className="btn-primary"><span>Book a Strategy Call</span><ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/services" className="btn-secondary"><span>Explore Services</span><ArrowRight className="h-4 w-4" /></Link>
+          </>
+        }
       />
+
+      <SectionBlock eyebrow="Marketplace expertise" title="One growth partner across major platforms." description="Platform names and logos are used for identification purposes only. No official partnership is implied.">
+        <Stagger className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {platformDetails.map((p) => (
+            <StaggerItem key={p.slug}>
+              <Link href={`/platforms/${p.slug}`} className="group flex h-full flex-col rounded-[1.5rem] border border-[var(--line)] bg-[var(--card)] p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--accent-text)]/30 hover:bg-[var(--section)]">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--card)] p-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.logo} alt={`${p.name} logo`} className="max-h-8 w-auto max-w-full object-contain" />
+                  </div>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-[var(--muted-foreground)] transition group-hover:border-[var(--accent-text)]/40 group-hover:text-[var(--accent-text)]">
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </div>
+                <h2 className="mt-6 font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-[-0.02em] text-[var(--foreground)]">{p.name}</h2>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--muted-foreground)]">{p.description}</p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {p.services.slice(0, 3).map((s) => (
+                    <span key={s} className="rounded-full border border-[var(--line)] bg-[var(--card)] px-3 py-1 text-[11px] text-[var(--foreground-2)]">{s}</span>
+                  ))}
+                </div>
+                <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-[#d8dce6]">
+                  <span className="group-hover:text-[var(--foreground)]">Explore {p.name}</span>
+                  <span className="h-px w-8 bg-[var(--card)]/20 transition-all duration-300 group-hover:w-12 group-hover:bg-[var(--accent-text)]" />
+                </div>
+              </Link>
+            </StaggerItem>
+          ))}
+        </Stagger>
+        <p className="mt-8 text-xs leading-relaxed text-[var(--muted-foreground)]">
+          * Platform names and logos are trademarks of their respective owners and are used here for identification purposes only. MayaVerse Infotech does not claim official partnership or endorsement unless explicitly stated.
+        </p>
+      </SectionBlock>
+
+      <CtaBand title="Sell smarter across the right platforms." description="We’ll help you choose the right marketplace mix and build a system for sustainable growth." primaryLabel="Get Platform Strategy" secondaryLabel="Talk to Us" secondaryHref="/contact" />
     </>
   );
 }

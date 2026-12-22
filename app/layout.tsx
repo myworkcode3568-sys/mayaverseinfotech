@@ -1,43 +1,111 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
+import { Manrope, Sora } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
+
+const sora = Sora({
+  subsets: ["latin"],
+  variable: "--font-sora",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const siteUrl = "https://www.mayaverseinfotech.com";
+const description =
+  "MayaVerse Infotech combines creativity, technology, and marketplace intelligence to turn businesses into high-performing digital brands. E-commerce growth, web development, digital marketing & more.";
 
 export const metadata: Metadata = {
-  title: "MayaVerse Infotech — Where Digital Meets Domination",
-  description:
-    "MayaVerse Infotech combines creativity, technology, and marketplace intelligence to turn businesses into high-performing digital brands. E-commerce growth, web development, digital marketing & more.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "MayaVerse Infotech — Where Digital Meets Domination",
+    template: "%s | MayaVerse Infotech",
+  },
+  description,
   keywords: [
-    "digital marketing agency",
-    "e-commerce management",
-    "web development",
+    "digital growth agency",
     "marketplace management",
-    "Amazon seller management",
-    "Shopify development",
-    "SEO services",
-    "brand scaling",
+    "Amazon account management",
+    "ecommerce growth",
+    "website development",
+    "performance marketing",
+    "brand design",
     "MayaVerse Infotech",
-    "Udaipur",
   ],
+  alternates: { canonical: "/" },
   openGraph: {
     title: "MayaVerse Infotech — Where Digital Meets Domination",
-    description:
-      "We combine creativity, technology, and marketplace intelligence to turn businesses into high-performing digital brands.",
+    description,
+    url: siteUrl,
     siteName: "MayaVerse Infotech",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "/base_one.png", width: 1200, height: 630, alt: "MayaVerse Infotech digital growth" }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "MayaVerse Infotech — Where Digital Meets Domination",
+    description,
+    images: ["/base_one.png"],
+  },
+  robots: { index: true, follow: true },
+  icons: { icon: "/favicon.ico" },
+};
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "MayaVerse Infotech",
+  url: siteUrl,
+  email: "mayaverseinfotechofficial@gmail.com",
+  telephone: "+917424992262",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Office No. 26, Ground Floor, Ostwal Plaza 1, Airport Road, Sundarwas Main Rd",
+    addressLocality: "Udaipur",
+    addressRegion: "Rajasthan",
+    postalCode: "313003",
+    addressCountry: "IN",
+  },
+  sameAs: [
+    "https://instagram.com/mayaverseinfotech",
+    "https://www.linkedin.com/company/mayaverse-infotech-private-limited/",
+  ],
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body className="min-h-screen antialiased">
+    <html lang="en" className={`${sora.variable} ${manrope.variable}`}>
+      <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}`,
+          }}
+        />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-[#7C3AED] focus:px-4 focus:py-2 focus:text-white"
+        >
+          Skip to content
+        </a>
+        <SmoothScroll />
         <Navbar />
-        <main className="min-h-screen">{children}</main>
+        <main id="main-content" className="relative min-h-screen">
+          {children}
+        </main>
         <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
       </body>
     </html>
   );

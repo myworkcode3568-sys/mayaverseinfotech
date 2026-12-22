@@ -266,14 +266,14 @@ a, button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   width: 100%;
   min-height: 3.25rem;
   border-radius: 0.75rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border-strong);
   background: var(--card);
   padding: 0.875rem 1rem;
   font-size: 0.9375rem;
   color: var(--foreground);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.field::placeholder { color: #9a9da3; }
+.field::placeholder { color: var(--muted-foreground); opacity: 0.75; }
 .field:hover { border-color: var(--border-strong); }
 .field:focus { outline: none; border-color: #7C3AED; box-shadow: 0 0 0 4px rgba(124,58,237,0.12); }
 .field option { background: var(--card); color: var(--foreground); }

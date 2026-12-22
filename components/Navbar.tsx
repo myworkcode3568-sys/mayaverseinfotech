@@ -93,7 +93,7 @@ export default function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
-          {navItems.filter((i) => i.label !== "Contact" && i.label !== "Insights").map((item) => {
+          {navItems.filter((i) => i.label !== "Insights").map((item) => {
             const active = isActive(pathname, item.href);
             if (item.label === "Services") {
               return (
@@ -175,10 +175,6 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3 sm:gap-4">
-          <Link href="/contact" className="btn-primary hidden !min-h-11 !px-5 !py-2.5 text-sm sm:inline-flex">
-            <span>Let&apos;s Talk</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
           <ThemeToggle />
           <button
             type="button"
@@ -205,7 +201,7 @@ export default function Navbar() {
           >
             <nav className="mx-auto max-h-[calc(100dvh-5rem)] w-full max-w-[1200px] overflow-y-auto px-5 py-4" aria-label="Mobile navigation">
               <div className="flex flex-col">
-                {navItems.filter((i) => i.label !== "Insights" && i.label !== "Contact").map((item) => {
+                {navItems.filter((i) => i.label !== "Insights").map((item) => {
                   if (item.label === "Services") {
                     return (
                       <div key={item.label} className="py-1">
@@ -260,10 +256,6 @@ export default function Navbar() {
                 })}
               </div>
               <div className="mt-5 grid gap-3 pb-2">
-                <Link href="/contact" className="btn-primary w-full justify-center">
-                  <span>Let&apos;s Talk</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
                 <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-secondary w-full justify-center">
                   WhatsApp
                 </a>

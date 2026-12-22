@@ -3,15 +3,13 @@ import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { platforms } from "@/lib/site";
 
-/** Per-logo optical scale: compensates for differing canvas padding inside each file. */
-const logoScale: Record<string, number> = {
-  amazon: 1,
-  etsy: 1.15,
-  walmart: 1.05,
-  ebay: 1.55,
-  meesho: 1.4,
-  flipkart: 1.35,
-};
+/**
+ * Logos are preprocessed (public/logos/*.png): transparent padding trimmed
+ * and every file resized to the same ink height, so they render equal.
+ */
+function normalizedLogo(slug: string) {
+  return `/logos/${slug}.png`;
+}
 
 function LogoTrack({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -22,15 +20,16 @@ function LogoTrack({ hidden = false }: { hidden?: boolean }) {
             href={p.href}
             tabIndex={hidden ? -1 : undefined}
             aria-label={hidden ? undefined : `${p.name} platform services`}
-            className="group flex w-[168px] shrink-0 flex-col items-center justify-center gap-2.5 px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent-text)] sm:w-[196px]"
+            className="group flex w-[200px] shrink-0 flex-col items-center justify-center gap-2.5 px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent-text)] sm:w-[230px]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={p.logo}
+              src={normalizedLogo(p.slug)}
               alt={hidden ? "" : `${p.name} logo`}
               loading="lazy"
-              style={{ transform: `scale(${logoScale[p.slug] ?? 1})` }}
-              className="h-[42px] w-[132px] object-contain opacity-65 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 sm:h-[50px] sm:w-[152px]"
+              width={300}
+              height={72}
+              className="h-10 w-auto object-contain opacity-65 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 sm:h-12"
             />
             <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--muted-foreground)] transition-colors group-hover:text-[var(--foreground)]">
               {p.name}

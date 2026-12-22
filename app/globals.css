@@ -16,7 +16,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-obsidian: #080A10;
   --color-midnight: #141827;
-  --color-violet: #7C3AED;
+  --color-violet: #0E7FD6;
   --color-cyan: #22D3EE;
   --color-platinum: #F4F4F5;
   --color-slate: #9CA3AF;
@@ -32,7 +32,7 @@
   --primary-foreground: #ffffff;
   --muted: #f4f4f5;
   --muted-foreground: #4b4f55;
-  --accent: #7C3AED;
+  --accent: #0E7FD6;
   --accent-foreground: #ffffff;
   --border: rgba(20, 20, 23, 0.1);
   --border-strong: #b9b9b4;
@@ -41,7 +41,7 @@
   --foreground-2: #2f3237;
   --section: #f4f4f2;
   --line: #dbdbd6;
-  --accent-text: #7C3AED;
+  --accent-text: #0369A3;
   --radius: 1rem;
   --container: 1200px;
 }
@@ -61,7 +61,7 @@ html.dark {
   --card-foreground: #f4f4f5;
   --section: #101014;
   --line: #2e2e35;
-  --accent-text: #a78bfa;
+  --accent-text: #38BDF8;
 }
 
 html {
@@ -163,10 +163,10 @@ a, button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   transition: background-color 0.25s ease, color 0.25s ease;
   white-space: nowrap;
 }
-.btn-primary:hover { background: #7C3AED; color: #ffffff; }
+.btn-primary:hover { background: #0E7FD6; color: #ffffff; }
 .btn-primary:active { transform: translateY(0); }
 .btn-primary:focus-visible, .btn-secondary:focus-visible, .nav-link:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-  outline: 2px solid #7C3AED;
+  outline: 2px solid #0E7FD6;
   outline-offset: 3px;
 }
 
@@ -198,7 +198,7 @@ a, button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   text-transform: uppercase;
   color: var(--accent-text);
 }
-/* Eyebrow labels render as plain text — no decorative dash/line. */
+/* Eyebrow labels render as plain text - no decorative dash/line. */
 
 .section-pad { padding-block: 4rem; }
 @media (min-width: 768px) { .section-pad { padding-block: 5rem; } }
@@ -207,7 +207,7 @@ a, button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .muted { color: var(--muted-foreground); }
 
 .card-line {
-  background: linear-gradient(180deg, rgba(124,58,237,0.25), rgba(20,24,39,0.4) 30%, rgba(20,24,39,0.4));
+  background: linear-gradient(180deg, rgba(14,127,214,0.25), rgba(20,24,39,0.4) 30%, rgba(20,24,39,0.4));
   border: 1px solid rgba(244,244,245,0.08);
 }
 
@@ -269,13 +269,13 @@ a, button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   border: 1px solid var(--border-strong);
   background: var(--card);
   padding: 0.875rem 1rem;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--foreground);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .field::placeholder { color: var(--muted-foreground); opacity: 0.75; }
 .field:hover { border-color: var(--border-strong); }
-.field:focus { outline: none; border-color: #7C3AED; box-shadow: 0 0 0 4px rgba(124,58,237,0.12); }
+.field:focus { outline: none; border-color: #0E7FD6; box-shadow: 0 0 0 4px rgba(14,127,214,0.12); }
 .field option { background: var(--card); color: var(--foreground); }
 textarea.field { min-height: 140px; resize: vertical; }
 

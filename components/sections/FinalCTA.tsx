@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { ArrowRight, Mail, MessageCircle } from "lucide-react";
@@ -10,7 +10,7 @@ export default function FinalCTA() {
     <section className="section-pad bg-[var(--background)]">
       <div className="container-shell">
         <Reveal>
-          <div className="rounded-3xl bg-[#7C3AED] px-8 py-14 text-center sm:px-12 sm:py-16">
+          <div className="rounded-3xl bg-[#0E7FD6] px-8 py-14 text-center sm:px-12 sm:py-16">
             <h2 className="display-section mx-auto max-w-2xl text-balance text-white">Ready to Scale Your Brand?</h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
               Let&apos;s turn your digital presence into a revenue powerhouse.

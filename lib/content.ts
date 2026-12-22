@@ -1,4 +1,4 @@
-export type CaseStudy = {
+﻿export type CaseStudy = {
   slug: string;
   title: string;
   category: "E-Commerce" | "Website" | "Branding" | "Marketplace" | "Marketing";
@@ -96,7 +96,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "amazon-marketplace-growth-system",
     title: "Amazon Marketplace Growth System",
     category: "Marketplace",
-    summary: "A complete Amazon presence structured for discoverability — catalog hygiene, listing SEO, imagery direction, and a repeatable growth routine.",
+    summary: "A complete Amazon presence structured for discoverability - catalog hygiene, listing SEO, imagery direction, and a repeatable growth routine.",
     image: "https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=1600&auto=format&fit=crop",
     client: "Confidential e-commerce brand",
     challenge: "The brand was selling on Amazon without a system: inconsistent listings, no keyword structure, and creative that didn't explain the product clearly enough to convert.",
@@ -148,7 +148,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "performance-funnel-system",
     title: "Performance Funnel System",
     category: "Marketing",
-    summary: "A measurable acquisition funnel connecting paid campaigns, landing pages, and follow-up — built around qualified enquiries, not clicks.",
+    summary: "A measurable acquisition funnel connecting paid campaigns, landing pages, and follow-up - built around qualified enquiries, not clicks.",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1600&auto=format&fit=crop",
     client: "Service-led growth business",
     challenge: "Ad spend was generating traffic that didn't convert, and reporting showed impressions and clicks instead of enquiries and revenue signals.",
@@ -266,7 +266,7 @@ export const serviceDetails: ServiceDetail[] = [
     heroTitle: "E-commerce growth built to",
     heroAccent: "compound.",
     description:
-      "We manage and optimize your marketplace presence end-to-end — from catalog structure and listing quality to performance strategy — so your brand can scale with clarity.",
+      "We manage and optimize your marketplace presence end-to-end - from catalog structure and listing quality to performance strategy - so your brand can scale with clarity.",
     outcomes: ["Stronger product visibility", "Better conversion foundations", "Scalable marketplace operations", "A clearer growth system"],
     deliverables: [
       { title: "Account & catalog setup", text: "Structured onboarding, category alignment, and a clean foundation for scalable operations." },
@@ -284,7 +284,7 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     faqs: [
       { q: "Which marketplaces do you support?", a: "We work across major marketplaces including Amazon, Etsy, Walmart, eBay, Meesho, and Flipkart. The right mix depends on your product, goals, and operations." },
-      { q: "Do you only work with established brands?", a: "No. We work with ambitious businesses at different stages — from brands building their foundation to those ready to scale." },
+      { q: "Do you only work with established brands?", a: "No. We work with ambitious businesses at different stages - from brands building their foundation to those ready to scale." },
       { q: "Can you help with listings and creatives?", a: "Yes. We support listing optimization and creative direction so your product presentation is clear, consistent, and conversion-focused." },
       { q: "How do we get started?", a: "Start with a strategy call. We’ll understand your goals, review your current presence, and recommend the right next steps." },
     ],
@@ -326,7 +326,7 @@ export const serviceDetails: ServiceDetail[] = [
     heroTitle: "Marketing measured by",
     heroAccent: "outcomes.",
     description:
-      "We build performance marketing systems that connect strategy, creative, and data — so growth decisions are based on signals that matter.",
+      "We build performance marketing systems that connect strategy, creative, and data - so growth decisions are based on signals that matter.",
     outcomes: ["Smarter acquisition", "Clearer performance visibility", "Better funnel decisions", "Sustainable growth focus"],
     deliverables: [
       { title: "Growth strategy", text: "A channel and funnel plan aligned to your business goals, audience, and offer." },
@@ -346,7 +346,7 @@ export const serviceDetails: ServiceDetail[] = [
       { q: "Do you guarantee specific results?", a: "No responsible agency can guarantee specific numbers. We focus on strong strategy, clean execution, and measurable improvement based on real data." },
       { q: "Which channels do you work with?", a: "Depending on your goals, we can support paid media, marketplace advertising, search visibility, and funnel strategy." },
       { q: "Can you work with our existing website?", a: "Yes. We can optimize around your current assets and recommend improvements where needed." },
-      { q: "How do you measure success?", a: "We define success metrics around your business goals — such as qualified leads, conversion actions, or revenue-related signals." },
+      { q: "How do you measure success?", a: "We define success metrics around your business goals - such as qualified leads, conversion actions, or revenue-related signals." },
     ],
   },
   {

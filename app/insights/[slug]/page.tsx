@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -17,17 +17,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const body: Record<string, string[]> = {
   "marketplace-growth-foundations": [
-    "Marketplace growth rarely fails because of one big mistake. More often, it stalls because the fundamentals are fragmented — inconsistent listings, unclear catalog structure, weak content, and no operating rhythm.",
+    "Marketplace growth rarely fails because of one big mistake. More often, it stalls because the fundamentals are fragmented - inconsistent listings, unclear catalog structure, weak content, and no operating rhythm.",
     "Before scaling spend or expanding SKUs, fix the basics: make products easy to find, easy to understand, and easy to trust. That means clean titles, structured attributes, strong visuals, and a catalog that can support growth.",
     "The brands that scale sustainably treat marketplaces as systems. They align content, operations, and performance decisions around one goal: profitable visibility.",
   ],
   "website-conversion-essentials": [
     "A website doesn’t need to say everything. It needs to say the right things in the right order. Visitors should quickly understand what you do, who it’s for, and why they should trust you.",
-    "Conversion comes from clarity: strong hierarchy, fast load times, focused calls to action, and proof that reduces hesitation. Design and performance work together — not separately.",
+    "Conversion comes from clarity: strong hierarchy, fast load times, focused calls to action, and proof that reduces hesitation. Design and performance work together - not separately.",
     "When your message, UX, and technical foundation align, your website becomes more than a brochure. It becomes a growth asset.",
   ],
   "performance-marketing-without-vanity-metrics": [
-    "Clicks and impressions can look impressive, but they don’t always mean growth. Performance marketing works best when it’s tied to business outcomes — qualified leads, purchases, and profitable acquisition.",
+    "Clicks and impressions can look impressive, but they don’t always mean growth. Performance marketing works best when it’s tied to business outcomes - qualified leads, purchases, and profitable acquisition.",
     "Start with the right signal: what action actually matters? Then build campaigns, landing experiences, and tracking around that action. This creates feedback you can trust.",
     "The goal isn’t more data. It’s better decisions. When measurement is clear, optimization becomes meaningful.",
   ],

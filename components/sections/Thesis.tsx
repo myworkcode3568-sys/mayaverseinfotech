@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Reveal from "@/components/Reveal";
 
@@ -21,7 +21,7 @@ export default function Thesis() {
           </h2>
           <p className="mt-12 max-w-[30ch] text-[22px] leading-[1.3] tracking-[-0.01em] text-[#c5cad2] sm:text-[28px] lg:text-[34px]">
             Most businesses struggle with disconnected vendors, unclear strategy, and inconsistent execution.{" "}
-            <span className="text-white">MayaVerse brings it together — with a team that thinks in systems and moves with intent.</span>
+            <span className="text-white">MayaVerse brings it together - with a team that thinks in systems and moves with intent.</span>
           </p>
         </Reveal>
 
@@ -30,7 +30,7 @@ export default function Thesis() {
           <span aria-hidden="true" className="absolute left-0 right-0 top-1/2 hidden h-px bg-gradient-to-r from-transparent via-white/15 to-transparent md:block" />
           <span
             aria-hidden="true"
-            className="absolute left-1/2 top-1/2 z-[2] -ml-[5px] -mt-[5px] hidden h-[11px] w-[11px] rounded-full bg-[#c4b5fd] shadow-[0_0_18px_rgba(124,58,237,0.9),0_0_4px_rgba(124,58,237,0.8)] md:block"
+            className="absolute left-1/2 top-1/2 z-[2] -ml-[5px] -mt-[5px] hidden h-[11px] w-[11px] rounded-full bg-[#7DD3FC] shadow-[0_0_18px_rgba(14,127,214,0.9),0_0_4px_rgba(14,127,214,0.8)] md:block"
           />
           {cells.map((cell, i) => (
             <Reveal key={cell.lines.join(" ")} delay={i * 0.06} className="relative z-[1]">

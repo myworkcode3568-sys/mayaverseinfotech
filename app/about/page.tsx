@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
@@ -34,7 +34,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About MayaVerse"
         title={<>We help brands navigate the <span className="text-[var(--accent-text)]">digital Maya.</span></>}
-        description="The digital world is vast, noisy, and constantly changing. MayaVerse Infotech exists to bring clarity — connecting strategy, technology, creative, and execution into one growth system."
+        description="The digital world is vast, noisy, and constantly changing. MayaVerse Infotech exists to bring clarity - connecting strategy, technology, creative, and execution into one growth system."
         actions={<><Link href="/contact" className="btn-primary"><span>Work With Us</span><ArrowRight className="h-4 w-4" /></Link><Link href="/services" className="btn-secondary"><span>Explore Services</span><ArrowRight className="h-4 w-4" /></Link></>}
       />
 
@@ -54,9 +54,9 @@ export default function AboutPage() {
           </Reveal>
           <Reveal className="lg:col-span-7" delay={0.06}>
             <div className="space-y-5 text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
-              <p><span className="text-[var(--foreground)] font-medium">MayaVerse Infotech</span> was built on a simple idea: the digital world is a kind of Maya — vast, complex, and full of opportunity. The “Verse” represents our ability to navigate that universe and create value across its many layers.</p>
+              <p><span className="text-[var(--foreground)] font-medium">MayaVerse Infotech</span> was built on a simple idea: the digital world is a kind of Maya - vast, complex, and full of opportunity. The “Verse” represents our ability to navigate that universe and create value across its many layers.</p>
               <p>We combine marketplace expertise, web technology, performance marketing, and creative design to help businesses grow with structure and confidence. Instead of scattered tactics, we build connected systems.</p>
-              <p>Based in {site.addressShort}, we work with ambitious brands that want more than a vendor — they want a growth partner.</p>
+              <p>Based in {site.addressShort}, we work with ambitious brands that want more than a vendor - they want a growth partner.</p>
             </div>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {capabilities.map((c) => (
@@ -84,16 +84,16 @@ export default function AboutPage() {
         </Stagger>
       </SectionBlock>
 
-      <SectionBlock eyebrow="Why MayaVerse" title="Strategy, execution, and growth — under one roof.">
+      <SectionBlock eyebrow="Why MayaVerse" title="Strategy, execution, and growth - under one roof.">
         <Reveal>
           <div className="grid gap-6 rounded-[1.75rem] border border-[var(--line)] bg-[var(--card)] p-6 sm:p-8 lg:grid-cols-[1fr_1fr]">
             <div>
               <p className="font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-[-0.02em] text-[var(--foreground)]">The problem we solve</p>
-              <p className="mt-4 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">Most businesses juggle multiple vendors — one for ads, one for web, one for marketplace, one for design. The result is noise, inconsistency, and slow growth.</p>
+              <p className="mt-4 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">Most businesses juggle multiple vendors - one for ads, one for web, one for marketplace, one for design. The result is noise, inconsistency, and slow growth.</p>
             </div>
             <div>
               <p className="font-[family-name:var(--font-sora)] text-2xl font-semibold tracking-[-0.02em] text-[var(--foreground)]">Our answer</p>
-              <p className="mt-4 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">MayaVerse brings the core digital growth levers together. We align strategy and execution so every move supports the bigger picture — measurable, sustainable growth.</p>
+              <p className="mt-4 text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">MayaVerse brings the core digital growth levers together. We align strategy and execution so every move supports the bigger picture - measurable, sustainable growth.</p>
             </div>
           </div>
         </Reveal>

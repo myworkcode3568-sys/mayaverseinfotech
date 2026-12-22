@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -78,7 +78,7 @@ export function CTASection({
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[#a1a1aa] sm:text-lg">{description}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <Link href="/contact" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#141417] transition-colors hover:bg-[#7C3AED] hover:text-white">
+              <Link href="/contact" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#141417] transition-colors hover:bg-[#0E7FD6] hover:text-white">
                 <span>{primary}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>

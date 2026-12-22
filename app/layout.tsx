@@ -24,7 +24,7 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "MayaVerse Infotech — Where Digital Meets Domination",
+    default: "MayaVerse Infotech - Where Digital Meets Domination",
     template: "%s | MayaVerse Infotech",
   },
   description,
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/" },
   openGraph: {
-    title: "MayaVerse Infotech — Where Digital Meets Domination",
+    title: "MayaVerse Infotech - Where Digital Meets Domination",
     description,
     url: siteUrl,
     siteName: "MayaVerse Infotech",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MayaVerse Infotech — Where Digital Meets Domination",
+    title: "MayaVerse Infotech - Where Digital Meets Domination",
     description,
     images: ["/base_one.png"],
   },
@@ -92,7 +92,7 @@ export default function RootLayout({
         />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-[#7C3AED] focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-[#0E7FD6] focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
@@ -102,6 +102,8 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        {/* Clearance for the fixed mobile bottom navigation */}
+        <div aria-hidden="true" className="h-[84px] lg:hidden" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}

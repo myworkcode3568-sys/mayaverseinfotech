@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { CheckCircle2, Mail, Phone } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, CheckCircle2, ChevronDown, Mail, Phone } from "lucide-react";
 import { site } from "@/lib/site";
 import FoldSend from "@/components/FoldSend";
 
@@ -247,24 +247,86 @@ function Field({ label, name, value, onChange, error, placeholder, type = "text"
 
 function SelectField({ label, name, value, onChange, error, options, placeholder, required }: { label: string; name: string; value: string; onChange: (v: string) => void; error?: string; options: string[]; placeholder: string; required?: boolean; }) {
   const id = name;
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  // Close on outside tap/click or Escape; return focus to the trigger.
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: MouseEvent | TouchEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const selected = options.find((o) => o === value);
+
   return (
-    <div>
-      <label htmlFor={id} className="mb-2 block text-sm font-medium text-[var(--foreground)]">
+    <div ref={rootRef} className="relative">
+      <span id={`${id}-label`} className="mb-2 block text-sm font-medium text-[var(--foreground)]">
         {label} {required && <span className="text-[var(--accent-text)]">*</span>}
-      </label>
-      <select
+      </span>
+      <button
+        ref={buttonRef}
         id={id}
-        name={name}
-        required={required}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className={`field ${error ? "field-error" : ""}`}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-labelledby={`${id}-label ${id}-value`}
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
+        onClick={() => setOpen((v) => !v)}
+        className={`field flex w-full items-center justify-between gap-3 text-left text-base ${error ? "field-error" : ""}`}
       >
-        <option value="">{placeholder}</option>
-        {options.map((o) => <option key={o} value={o}>{o}</option>)}
-      </select>
+        <span id={`${id}-value`} className={`truncate ${selected ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)]"}`}>
+          {selected ?? placeholder}
+        </span>
+        <ChevronDown className={`h-5 w-5 shrink-0 text-[var(--muted-foreground)] transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+      </button>
+
+      {open && (
+        <ul
+          role="listbox"
+          aria-labelledby={`${id}-label`}
+          className="absolute inset-x-0 top-full z-30 mt-2 max-h-64 overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--card)] p-1.5 shadow-[0_20px_50px_-20px_rgba(20,20,23,0.4)]"
+        >
+          {options.map((o) => (
+            <li key={o} role="option" aria-selected={o === value}>
+              <button
+                type="button"
+                onClick={() => {
+                  onChange(o);
+                  setOpen(false);
+                  buttonRef.current?.focus();
+                }}
+                className={`flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl px-3.5 text-left text-base transition-colors ${
+                  o === value
+                    ? "bg-[var(--section)] font-semibold text-[var(--accent-text)]"
+                    : "text-[var(--foreground)] hover:bg-[var(--section)]"
+                }`}
+              >
+                <span className="truncate">{o}</span>
+                {o === value && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
       {error && <p id={`${id}-error`} className="mt-2 text-xs text-red-600 dark:text-red-400">{error}</p>}
     </div>
   );

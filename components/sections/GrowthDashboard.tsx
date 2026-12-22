@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
@@ -45,10 +45,10 @@ export default function GrowthDashboard() {
   }, [ref]);
 
   const bars = [
-    { label: "Visibility", value: 82, color: "linear-gradient(90deg,#7C3AED,#a78bfa)" },
+    { label: "Visibility", value: 82, color: "linear-gradient(90deg,#0E7FD6,#38BDF8)" },
     { label: "Engagement", value: 68, color: "linear-gradient(90deg,#6d28d9,#22D3EE)" },
     { label: "Conversion", value: 54, color: "linear-gradient(90deg,#22D3EE,#67e8f9)" },
-    { label: "Retention", value: 74, color: "linear-gradient(90deg,#7C3AED,#22D3EE)" },
+    { label: "Retention", value: 74, color: "linear-gradient(90deg,#0E7FD6,#22D3EE)" },
   ];
 
   const channels = [
@@ -60,12 +60,12 @@ export default function GrowthDashboard() {
 
   return (
     <section className="section-pad relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(124,58,237,0.14),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(14,127,214,0.14),transparent_60%)]" />
       <div className="container-shell relative">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
           <SectionIntro
             eyebrow="Growth intelligence"
-            title={<>Clarity that powers <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#a78bfa] to-[#22D3EE]">better decisions.</span></>}
+            title={<>Clarity that powers <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] to-[#22D3EE]">better decisions.</span></>}
             description="We focus on the signals that matter - visibility, conversion, and performance across the channels that drive growth. Below is a demonstration dashboard illustrating how we think about growth metrics."
           />
           <div className="flex items-start gap-3 rounded-2xl border border-[#22D3EE]/15 bg-[#22D3EE]/[0.04] p-4 lg:justify-self-end lg:max-w-md">
@@ -115,21 +115,21 @@ export default function GrowthDashboard() {
                   <svg viewBox="0 0 640 220" className="h-auto w-full" aria-label="Illustrative growth trend chart">
                     <defs>
                       <linearGradient id="areaG" x1="0" x2="0" y1="0" y2="1">
-                        <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.5" />
-                        <stop offset="100%" stopColor="#7C3AED" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#0E7FD6" stopOpacity="0.5" />
+                        <stop offset="100%" stopColor="#0E7FD6" stopOpacity="0" />
                       </linearGradient>
                     </defs>
                     {[0,1,2,3,4].map((i) => <line key={i} x1="0" x2="640" y1={20 + i*45} y2={20 + i*45} stroke="rgba(244,244,245,0.06)" />)}
                     <path d="M0 190 C 60 178, 90 160, 140 150 C 190 140, 220 155, 270 120 C 320 85, 360 95, 410 70 C 460 45, 500 58, 560 38 L 640 28" fill="none" stroke="#22D3EE" strokeWidth="2.5" strokeLinecap="round" />
                     <path d="M0 190 C 60 178, 90 160, 140 150 C 190 140, 220 155, 270 120 C 320 85, 360 95, 410 70 C 460 45, 500 58, 560 38 L 640 28 L 640 220 L 0 220 Z" fill="url(#areaG)" opacity={inView ? 1 : 0} style={{ transition: "opacity 1s ease 0.3s" }} />
-                    <path d="M0 200 C 70 195, 110 185, 160 175 C 210 165, 260 170, 320 145 C 380 120, 430 130, 490 105 C 540 85, 590 92, 640 78" fill="none" stroke="#7C3AED" strokeWidth="2" strokeLinecap="round" opacity="0.9" />
+                    <path d="M0 200 C 70 195, 110 185, 160 175 C 210 165, 260 170, 320 145 C 380 120, 430 130, 490 105 C 540 85, 590 92, 640 78" fill="none" stroke="#0E7FD6" strokeWidth="2" strokeLinecap="round" opacity="0.9" />
                     {[[140,150],[270,120],[410,70],[560,38]].map(([x,y],i)=>(
                       <g key={i}><circle cx={x} cy={y} r="4.5" fill="#080A10" stroke="#22D3EE" strokeWidth="2"/><circle cx={x} cy={y} r="2" fill="#22D3EE"/></g>
                     ))}
                   </svg>
                   <div className="mt-3 flex flex-wrap gap-4 text-[11px] text-[#8b93a7]">
                     <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#22D3EE]" />Visibility & demand</span>
-                    <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#7C3AED]" />Conversion quality</span>
+                    <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#0E7FD6]" />Conversion quality</span>
                   </div>
                 </div>
               </div>
@@ -162,7 +162,7 @@ export default function GrowthDashboard() {
                     <div key={c.name} className="flex items-center gap-4">
                       <span className="w-24 shrink-0 text-sm text-[#c7ceda]">{c.name}</span>
                       <div className="h-1.5 flex-1 rounded-full bg-white/[0.06]">
-                        <div className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] to-[#22D3EE]" style={{ width: inView ? `${c.v}%` : "0%", transition: "width 1.2s cubic-bezier(0.22,1,0.36,1) 0.2s" }} />
+                        <div className="h-full rounded-full bg-gradient-to-r from-[#0E7FD6] to-[#22D3EE]" style={{ width: inView ? `${c.v}%` : "0%", transition: "width 1.2s cubic-bezier(0.22,1,0.36,1) 0.2s" }} />
                       </div>
                     </div>
                   ))}

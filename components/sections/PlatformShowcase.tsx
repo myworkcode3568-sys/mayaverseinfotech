@@ -14,7 +14,7 @@ export default function PlatformShowcase() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionIntro
             eyebrow="Platform expertise"
-            title={<>Built for the marketplaces where <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#a78bfa] to-[#22D3EE]">brands scale.</span></>}
+            title={<>Built for the marketplaces where <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] to-[#22D3EE]">brands scale.</span></>}
             description="We help businesses grow across leading e-commerce ecosystems with platform-specific strategy, optimization, and execution."
           />
           <Link href="/platforms" className="inline-flex items-center gap-2 self-start text-sm font-semibold text-[#d6dae5] transition hover:text-white">
@@ -33,7 +33,7 @@ export default function PlatformShowcase() {
               href={p.href}
               aria-hidden={i >= platforms.length}
               tabIndex={i >= platforms.length ? -1 : 0}
-              className="group flex w-[170px] shrink-0 items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-5 py-5 transition-all duration-300 hover:border-[#7C3AED]/35 hover:bg-white/[0.05] sm:w-[210px]"
+              className="group flex w-[170px] shrink-0 items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-5 py-5 transition-all duration-300 hover:border-[#0E7FD6]/35 hover:bg-white/[0.05] sm:w-[210px]"
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] p-2 grayscale transition duration-300 group-hover:grayscale-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

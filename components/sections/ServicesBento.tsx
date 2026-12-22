@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { ArrowRight, BarChart3, Globe, Palette, ShoppingCart } from "lucide-react";
@@ -9,7 +9,7 @@ const items = [
     href: "/services/ecommerce-growth",
     icon: ShoppingCart,
     title: "E-Commerce Domination",
-    description: "Complete marketplace management — from listing optimization to PPC strategy. Your store sells while you sleep.",
+    description: "Complete marketplace management - from listing optimization to PPC strategy. Your store sells while you sleep.",
   },
   {
     href: "/services/website-development",
@@ -21,7 +21,7 @@ const items = [
     href: "/services/performance-marketing",
     icon: BarChart3,
     title: "Digital Marketing",
-    description: "Performance ads, SEO, social media strategy & funnel development. No vanity metrics — only real results.",
+    description: "Performance ads, SEO, social media strategy & funnel development. No vanity metrics - only real results.",
   },
   {
     href: "/services/creative-brand-design",
@@ -40,7 +40,7 @@ export default function ServicesBento() {
             <p className="eyebrow justify-center">What We Do</p>
             <h2 className="display-section mt-4 text-balance text-[var(--foreground)]">Integrated Digital Growth</h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
-              Every service connects to one goal — profitable growth. We build structured growth systems that turn traffic into revenue.
+              Every service connects to one goal - profitable growth. We build structured growth systems that turn traffic into revenue.
             </p>
           </div>
         </Reveal>

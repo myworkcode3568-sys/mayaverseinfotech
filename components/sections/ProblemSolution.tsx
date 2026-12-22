@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import { CheckCircle2, XCircle } from "lucide-react";
 import { SectionIntro } from "@/components/motion";
 import Reveal from "@/components/Reveal";
 
 const oldWay: [string, string][] = [
-  ["Disconnected vendors", "A marketplace person, a developer, a marketer and a designer — none of whom talk to each other."],
+  ["Disconnected vendors", "A marketplace person, a developer, a marketer and a designer - none of whom talk to each other."],
   ["Unclear strategy", "Decisions driven by noise instead of business goals."],
   ["Inconsistent execution", "Listings and assets that feel fragmented across every channel."],
   ["Vanity metrics", "Reports full of clicks and impressions that don't lead to growth."],
@@ -26,8 +26,8 @@ export default function ProblemSolution() {
       <div className="container-shell relative">
         <SectionIntro
           eyebrow="Why MayaVerse"
-          title={<>One partner. <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#a78bfa] to-[#22D3EE]">Every growth lever.</span></>}
-          description="Most businesses struggle with disconnected vendors, unclear strategy, and inconsistent execution. MayaVerse brings it together — with a team that thinks in systems and moves with intent."
+          title={<>One partner. <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] to-[#22D3EE]">Every growth lever.</span></>}
+          description="Most businesses struggle with disconnected vendors, unclear strategy, and inconsistent execution. MayaVerse brings it together - with a team that thinks in systems and moves with intent."
         />
 
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
@@ -51,8 +51,8 @@ export default function ProblemSolution() {
           </Reveal>
 
           <Reveal y={18} delay={0.06}>
-            <div className="relative h-full overflow-hidden rounded-none border border-[#7C3AED]/35 bg-[#17102e]/70 p-7 sm:p-9">
-              <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#7C3AED]/15 blur-[80px]" aria-hidden="true" />
+            <div className="relative h-full overflow-hidden rounded-none border border-[#0E7FD6]/35 bg-[#17102e]/70 p-7 sm:p-9">
+              <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#0E7FD6]/15 blur-[80px]" aria-hidden="true" />
               <h3 className="relative font-[family-name:var(--font-sora)] text-xl font-semibold uppercase tracking-[0.08em] text-white">
                 The MayaVerse Way
               </h3>

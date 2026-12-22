@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -50,7 +50,7 @@ export default function InsightsPage() {
           </Stagger>
         </div>
       </section>
-      <CtaBand title="Need help applying this to your business?" description="We turn strategy into systems — from marketplaces to websites and performance marketing." />
+      <CtaBand title="Need help applying this to your business?" description="We turn strategy into systems - from marketplaces to websites and performance marketing." />
     </>
   );
 }

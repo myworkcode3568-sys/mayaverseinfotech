@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Reveal from "@/components/Reveal";
 
 export default function ShowreelBand() {
@@ -22,7 +22,7 @@ export default function ShowreelBand() {
               Strategy. Commerce. Creative. Technology.
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
-              We build, optimize and scale ambitious brands across the global digital ecosystem — marketplace operations, websites, marketing and creative, run as one system.
+              We build, optimize and scale ambitious brands across the global digital ecosystem - marketplace operations, websites, marketing and creative, run as one system.
             </p>
           </div>
         </div>

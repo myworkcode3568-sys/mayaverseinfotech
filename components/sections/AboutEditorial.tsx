@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -14,7 +14,7 @@ export default function AboutEditorial() {
             <div>
               <p className="eyebrow">About Us</p>
               <h2 className="display-section mt-4 text-balance text-[var(--foreground)]">
-                The internet is &lsquo;Maya&rsquo; — powerful, dynamic, constantly shifting.
+                The internet is &lsquo;Maya&rsquo; - powerful, dynamic, constantly shifting.
               </h2>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
                 We operate across its entire Verse. At MayaVerse Infotech, we combine creativity, technology, and marketplace intelligence to turn businesses into high-performing digital brands.

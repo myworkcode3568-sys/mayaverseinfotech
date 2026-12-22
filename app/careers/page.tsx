@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Briefcase, Clock, MapPin, Sparkles } from "lucide-react";
 import { PageHero, SectionBlock, CtaBand } from "@/components/page";
@@ -60,12 +60,12 @@ export default function CareersPage() {
         </Stagger>
       </SectionBlock>
 
-      <SectionBlock eyebrow="Open positions" title="Current openings." description="Don’t see the perfect role? Send your profile anyway — we’re always open to great talent." className="bg-[var(--section)]">
+      <SectionBlock eyebrow="Open positions" title="Current openings." description="Don’t see the perfect role? Send your profile anyway - we’re always open to great talent." className="bg-[var(--section)]">
         <Stagger className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {positions.map((position) => (
             <StaggerItem key={position}>
               <div className="flex h-full items-center gap-4 rounded-[1.25rem] border border-[var(--line)] bg-[var(--card)] p-5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-text)]/12 text-[#c4b5fd]"><Briefcase className="h-5 w-5" /></div>
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-text)]/12 text-[#7DD3FC]"><Briefcase className="h-5 w-5" /></div>
                 <div className="min-w-0 flex-1">
                   <h3 className="text-base font-semibold text-[var(--foreground)]">{position}</h3>
                   <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">

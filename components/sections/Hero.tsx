@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -41,24 +41,23 @@ export default function Hero() {
           {...rise(0)}
           className="inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm sm:text-xs"
         >
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#22D3EE]" />
           Where Digital Meets Domination
         </motion.p>
 
         <motion.h1 {...rise(0.08)} className="display-hero mt-7 max-w-4xl text-balance text-white">
           We Don&apos;t Just Build Brands.
-          <span className="block text-[#c4b5fd]">We Scale Them.</span>
+          <span className="block text-[#7DD3FC]">We Scale Them.</span>
         </motion.h1>
 
         <motion.p {...rise(0.18)} className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
           In the vast digital universe, visibility isn&apos;t enough. You need strategy. Speed. Precision.
-          Performance. Welcome to MayaVerse Infotech — your growth engine.
+          Performance. Welcome to MayaVerse Infotech - your growth engine.
         </motion.p>
 
         <motion.div {...rise(0.28)} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href="/contact"
-            className="group inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#7C3AED] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#141417] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+            className="group inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#0E7FD6] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#141417] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
           >
             Let&apos;s Scale
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

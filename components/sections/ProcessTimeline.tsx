@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { processSteps } from "@/lib/content";
 import { SectionIntro } from "@/components/motion";
@@ -15,7 +15,7 @@ export default function ProcessTimeline() {
                 <SectionIntro
                   eyebrow="Our process"
                   title={<>A clear system behind <span className="text-[var(--accent-text)]">every result.</span></>}
-                  description="We don’t rely on guesswork. Our process brings structure to growth — from first audit to long-term scale."
+                  description="We don’t rely on guesswork. Our process brings structure to growth - from first audit to long-term scale."
                 />
               </Reveal>
               <Reveal delay={0.08}>
@@ -36,8 +36,7 @@ export default function ProcessTimeline() {
                     {step.step}
                   </span>
                   <div>
-                    <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--accent-text)]">Step {step.step}</p>
-                    <h3 className="mt-2.5 text-2xl font-semibold tracking-[-0.02em] text-[var(--foreground)]">{step.title}</h3>
+                    <h3 className="text-2xl font-semibold tracking-[-0.02em] text-[var(--foreground)]">{step.title}</h3>
                     <p className="mt-2.5 max-w-lg text-[15px] leading-relaxed text-[var(--muted-foreground)]">{step.description}</p>
                   </div>
                 </div>

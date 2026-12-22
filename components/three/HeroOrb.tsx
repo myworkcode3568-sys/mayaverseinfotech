@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
@@ -215,10 +215,10 @@ export default function HeroOrb() {
       {!ready && (
         <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
           <div className="relative h-[min(72vw,520px)] w-[min(72vw,520px)]">
-            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,rgba(167,139,250,0.55),rgba(124,58,237,0.25)_28%,rgba(20,24,39,0.0)_68%)] blur-2xl" />
+            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,rgba(167,139,250,0.55),rgba(14,127,214,0.25)_28%,rgba(20,24,39,0.0)_68%)] blur-2xl" />
             <div className="absolute inset-[10%] rounded-full border border-[var(--accent-text)]/30" />
             <div className="absolute inset-[18%] rounded-full border border-[#22D3EE]/20" />
-            <div className="absolute inset-[28%] rounded-full bg-[radial-gradient(circle_at_35%_30%,#6d3ad8,#24104a_60%,#120a24)] shadow-[0_0_120px_rgba(124,58,237,0.45)]" />
+            <div className="absolute inset-[28%] rounded-full bg-[radial-gradient(circle_at_35%_30%,#6d3ad8,#24104a_60%,#120a24)] shadow-[0_0_120px_rgba(14,127,214,0.45)]" />
             <div className="absolute left-1/2 top-1/2 h-[72%] w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10 [transform:translate(-50%,-50%)_rotateX(72deg)]" />
             <div className="absolute left-1/2 top-1/2 h-[95%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#22D3EE]/20 [transform:translate(-50%,-50%)_rotateY(70deg)]" />
           </div>

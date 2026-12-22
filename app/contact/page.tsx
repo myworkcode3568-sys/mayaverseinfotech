@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { ArrowRight, Clock, Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 import { PageHero, SectionBlock } from "@/components/page";
 import ContactForm from "@/components/ContactForm";
@@ -17,7 +17,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact us"
         title={<>Let’s build your <span className="text-[var(--accent-text)]">growth story.</span></>}
-        description="Every successful brand starts with a conversation. Tell us your goals — we’ll help you map the right digital growth system."
+        description="Every successful brand starts with a conversation. Tell us your goals - we’ll help you map the right digital growth system."
       />
 
       <SectionBlock className="bg-[var(--section)]">

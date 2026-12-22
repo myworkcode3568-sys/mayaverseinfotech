@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
@@ -22,7 +22,7 @@ export default function WhyChoose() {
               <p className="eyebrow">Why Us</p>
               <h2 className="display-section mt-4 text-balance text-[var(--foreground)]">Why MayaVerse?</h2>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
-                We don&apos;t just advise — we implement, manage, and optimize. One partner. Multiple solutions. Measurable growth.
+                We don&apos;t just advise - we implement, manage, and optimize. One partner. Multiple solutions. Measurable growth.
               </p>
               <ul className="mt-8 space-y-4">
                 {points.map((point) => (
@@ -41,7 +41,7 @@ export default function WhyChoose() {
 
           <Reveal delay={0.08}>
             <div className="flex h-full min-h-[320px] flex-col justify-center rounded-3xl bg-[#141417] p-8 sm:p-12">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#a78bfa]">Our Mission</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#38BDF8]">Our Mission</p>
               <blockquote className="mt-6 text-balance text-2xl font-semibold leading-snug tracking-tight text-white sm:text-[2rem]">
                 To empower businesses to dominate the digital universe with clarity, confidence, and consistent growth.
               </blockquote>

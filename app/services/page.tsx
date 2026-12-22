@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { PageHero, SectionBlock, CtaBand } from "@/components/page";
@@ -8,7 +8,7 @@ import { processSteps } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "E-commerce growth, website development, performance marketing, and creative brand design — built for profitable scale.",
+  description: "E-commerce growth, website development, performance marketing, and creative brand design - built for profitable scale.",
   alternates: { canonical: "/services" },
 };
 

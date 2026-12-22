@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { platforms, services, site } from "@/lib/site";
@@ -31,7 +31,7 @@ export default function Footer() {
             </p>
             <Link
               href="/contact"
-              className="group mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#141417] transition-colors hover:bg-[#7C3AED] hover:text-white"
+              className="group mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#141417] transition-colors hover:bg-[#0E7FD6] hover:text-white"
             >
               Get Started
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
@@ -83,18 +83,18 @@ export default function Footer() {
             <ul className="mt-5 space-y-4 text-[15px]">
               <li>
                 <a href={`mailto:${site.email}`} className="flex items-start gap-3 transition-colors hover:text-white">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#a78bfa]" aria-hidden="true" />
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
                   <span className="break-all">{site.email}</span>
                 </a>
               </li>
               <li>
                 <a href={site.phoneHref} className="flex items-start gap-3 transition-colors hover:text-white">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#a78bfa]" aria-hidden="true" />
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
                   <span>{site.phone}</span>
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#a78bfa]" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
                 <span>{site.addressShort}</span>
               </li>
             </ul>

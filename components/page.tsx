@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 
@@ -94,7 +94,7 @@ export function CtaBand({
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
                 <Link
                   href={primaryHref}
-                  className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#141417] transition-colors hover:bg-[#7C3AED] hover:text-white"
+                  className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#141417] transition-colors hover:bg-[#0E7FD6] hover:text-white"
                 >
                   <span>{primaryLabel}</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import Reveal from "./Reveal";
+import Magnetic from "@/components/motion/Magnetic";
 
 export function GlowCard({
   children,
@@ -12,7 +13,7 @@ export function GlowCard({
 }) {
   return (
     <div
-      className={`group relative overflow-hidden rounded-2xl border border-border bg-card transition-all hover:border-primary/30 ${className}`}
+      className={`light-sweep group relative overflow-hidden rounded-2xl border border-border bg-card transition-all hover:border-primary/30 ${className}`}
     >
       <div
         className="pointer-events-none absolute -inset-px z-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -44,16 +45,18 @@ export function PrimaryLink({
   light?: boolean;
 }) {
   return (
-    <Link
-      href={href}
-      className={
-        light
-          ? "inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary transition-shadow hover:shadow-lg hover:shadow-white/25"
-          : "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-shadow hover:shadow-lg hover:shadow-primary/25"
-      }
-    >
-      {children} <ArrowRight className="h-4 w-4" />
-    </Link>
+    <Magnetic>
+      <Link
+        href={href}
+        className={
+          light
+            ? "inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary transition-shadow hover:shadow-lg hover:shadow-white/25"
+            : "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-shadow hover:shadow-lg hover:shadow-primary/25"
+        }
+      >
+        {children} <ArrowRight className="h-4 w-4" />
+      </Link>
+    </Magnetic>
   );
 }
 
@@ -65,12 +68,14 @@ export function SecondaryLink({
   children: ReactNode;
 }) {
   return (
-    <Link
-      href={href}
-      className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:bg-muted"
-    >
-      {children} <ArrowRight className="h-4 w-4" />
-    </Link>
+    <Magnetic>
+      <Link
+        href={href}
+        className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:bg-muted"
+      >
+        {children} <ArrowRight className="h-4 w-4" />
+      </Link>
+    </Magnetic>
   );
 }
 
@@ -96,7 +101,7 @@ export function CTASection({
               <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
                 {title}
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-base text-white/80 sm:text-lg">
+              <p className="mx-auto mt-4 max-w-xl text-base text-white sm:text-lg">
                 {description}
               </p>
               <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">

@@ -3,6 +3,9 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { CTASection, GlowCard, PrimaryLink } from "@/components/ui";
+import SplitText from "@/components/motion/SplitText";
+import TiltCard from "@/components/motion/TiltCard";
+import HorizontalProcess from "@/components/motion/HorizontalProcess";
 
 export const metadata: Metadata = {
   title: "Services — MayaVerse Infotech",
@@ -111,9 +114,11 @@ export default function ServicesPage() {
             <span className="inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-medium tracking-wider text-primary uppercase">
               Our Services
             </span>
-            <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Built for Scale. Designed for Results.
-            </h1>
+            <SplitText
+              as="h1"
+              text="Built for Scale. Designed for Results."
+              className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+            />
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               At MayaVerse Infotech, every service connects to one goal —
               profitable growth. We build structured growth systems that turn
@@ -146,9 +151,11 @@ export default function ServicesPage() {
             >
               <Reveal>
                 <div className="max-w-xl">
-                  <h2 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-                    {service.title}
-                  </h2>
+                  <SplitText
+                    as="h2"
+                    text={service.title}
+                    className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
+                  />
                   <p className="mt-4 text-base text-muted-foreground sm:text-lg">
                     {service.tagline}
                   </p>
@@ -159,59 +166,28 @@ export default function ServicesPage() {
               </Reveal>
 
               <Reveal delay={0.1}>
-                <GlowCard className="p-6 sm:p-8">
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {service.items.map((item) => (
-                      <div
-                        key={item}
-                        className="flex items-start gap-3 rounded-xl border border-border bg-background/50 p-3 text-sm font-medium"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </GlowCard>
+                <TiltCard>
+                  <GlowCard className="p-6 sm:p-8">
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {service.items.map((item) => (
+                        <div
+                          key={item}
+                          className="flex items-start gap-3 rounded-xl border border-border bg-background/50 p-3 text-sm font-medium"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </GlowCard>
+                </TiltCard>
               </Reveal>
             </div>
           </div>
         </section>
       ))}
 
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="mx-auto max-w-3xl text-center">
-              <span className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium tracking-wider text-primary uppercase">
-                Our Process
-              </span>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-                We Implement Systems — Not Experiments
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                A proven 4-step framework that delivers consistent, scalable
-                results.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-2">
-            {process.map((item, i) => (
-              <Reveal key={item.step} scale={0.92} delay={i * 0.07}>
-                <GlowCard className="h-full p-6 text-center">
-                  <span className="text-xs font-medium tracking-wider text-primary uppercase">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {item.text}
-                  </p>
-                </GlowCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HorizontalProcess items={process} />
 
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { useMotion } from "@/components/providers/MotionProvider";
 
 type RevealProps = {
   children: ReactNode;
@@ -21,6 +22,10 @@ export function AnimatedWord({
   children: ReactNode;
   delay?: number;
 }) {
+  const { reduced } = useMotion();
+
+  if (reduced) return <span className="mr-[0.25em]">{children}</span>;
+
   return (
     <motion.span
       className="inline-block mr-[0.25em]"
@@ -44,6 +49,10 @@ export default function Reveal({
   blur = false,
   once = true,
 }: RevealProps) {
+  const { reduced } = useMotion();
+
+  if (reduced) return <div className={className}>{children}</div>;
+
   const hidden: Record<string, number | string> = { opacity: 0 };
   if (x) hidden.x = x;
   if (y) hidden.y = y;

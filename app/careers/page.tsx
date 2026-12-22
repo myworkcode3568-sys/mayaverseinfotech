@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, Briefcase, Clock } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { GlowCard } from "@/components/ui";
+import SplitText from "@/components/motion/SplitText";
+import TiltCard from "@/components/motion/TiltCard";
 
 export const metadata: Metadata = {
   title: "Careers — MayaVerse Infotech",
@@ -55,9 +57,11 @@ export default function CareersPage() {
             <span className="inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-medium tracking-wider text-primary uppercase">
               Careers
             </span>
-            <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Build Your Career in the Digital Universe
-            </h1>
+            <SplitText
+              as="h1"
+              text="Build Your Career in the Digital Universe"
+              className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+            />
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               We are building leaders, innovators, and growth strategists in the
               digital ecosystem.
@@ -83,6 +87,7 @@ export default function CareersPage() {
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {positions.map((position, i) => (
               <Reveal key={position} scale={0.92} delay={i * 0.05}>
+                <TiltCard>
                 <GlowCard className="flex h-full items-center gap-4 p-5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Briefcase className="h-5 w-5" />
@@ -103,6 +108,7 @@ export default function CareersPage() {
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </GlowCard>
+                </TiltCard>
               </Reveal>
             ))}
           </div>
@@ -148,7 +154,7 @@ export default function CareersPage() {
                 <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
                   Ready to Join Us?
                 </h2>
-                <p className="mx-auto mt-4 max-w-xl text-base text-white/80 sm:text-lg">
+                <p className="mx-auto mt-4 max-w-xl text-base text-white sm:text-lg">
                   Apply today and grow with a performance-driven digital growth
                   company.
                 </p>

@@ -115,6 +115,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
+        data-magnetic
         disabled={submitting}
         className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-shadow hover:shadow-lg hover:shadow-primary/25 disabled:cursor-not-allowed disabled:opacity-70"
       >

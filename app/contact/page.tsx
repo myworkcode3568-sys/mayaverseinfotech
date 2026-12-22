@@ -3,6 +3,7 @@ import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
 import { GlowCard } from "@/components/ui";
+import SplitText from "@/components/motion/SplitText";
 
 export const metadata: Metadata = {
   title: "Contact — MayaVerse Infotech",
@@ -36,9 +37,11 @@ export default function ContactPage() {
             <span className="inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-medium tracking-wider text-primary uppercase">
               Contact Us
             </span>
-            <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Let&apos;s Build Your Growth Story
-            </h1>
+            <SplitText
+              as="h1"
+              text="Let's Build Your Growth Story"
+              className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+            />
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Every successful brand starts with a conversation. Let&apos;s
               discuss your goals and scale your vision together.

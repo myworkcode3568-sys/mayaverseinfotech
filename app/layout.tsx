@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MotionProvider from "@/components/providers/MotionProvider";
+import CustomCursor from "@/components/motion/CustomCursor";
 
 export const metadata: Metadata = {
   title: "MayaVerse Infotech — Where Digital Meets Domination",
@@ -35,9 +37,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className="min-h-screen antialiased">
-        <Navbar />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
+        <MotionProvider>
+          <CustomCursor />
+          <Navbar />
+          <main className="min-h-screen">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

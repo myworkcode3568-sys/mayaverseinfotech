@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Search } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { blogCategories } from "@/lib/blog";
@@ -21,16 +21,23 @@ export interface BlogCardData {
 export default function BlogExplorer({ posts }: { posts: BlogCardData[] }) {
   const [category, setCategory] = useState<string>("All");
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+
+  // Debounce search input (300ms) so filtering runs only when typing pauses.
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedQuery(query.trim()), 300);
+    return () => clearTimeout(t);
+  }, [query]);
 
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = debouncedQuery.toLowerCase();
     return posts.filter((p) => {
       const inCategory = category === "All" || p.category === category;
       if (!inCategory) return false;
       if (!q) return true;
       return [p.title, p.excerpt, p.category, ...p.tags].join(" ").toLowerCase().includes(q);
     });
-  }, [posts, category, query]);
+  }, [posts, category, debouncedQuery]);
 
   return (
     <div>
@@ -73,11 +80,11 @@ export default function BlogExplorer({ posts }: { posts: BlogCardData[] }) {
       <p className="mt-5 text-sm text-[var(--muted-foreground)]" aria-live="polite">
         Showing {visible.length} {visible.length === 1 ? "article" : "articles"}
         {category !== "All" ? ` in ${category}` : ""}
-        {query.trim() ? ` matching “${query.trim()}”` : ""}
+        {debouncedQuery ? ` matching “${debouncedQuery}”` : ""}
       </p>
 
       {visible.length > 0 ? (
-        <div key={`${category}-${query}`} className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div key={`${category}-${debouncedQuery}`} className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {visible.map((post, i) => (
             <Reveal key={post.slug} delay={Math.min(i * 0.05, 0.2)}>
               <Link
@@ -90,20 +97,15 @@ export default function BlogExplorer({ posts }: { posts: BlogCardData[] }) {
                     alt={post.image.alt}
                     fill
                     className="object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
-                    sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/45 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
-                    {post.category}
-                  </span>
                 </span>
                 <span className="flex flex-1 flex-col p-6">
-                  <span className="text-xs font-medium text-[var(--muted-foreground)]">
-                    {post.dateLabel} · {post.readingLabel}
-                  </span>
-                  <span className="mt-3 block font-[family-name:var(--font-sora)] text-xl font-semibold leading-snug tracking-[-0.02em] text-[var(--foreground)]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-text)]">{post.category}</span>
+                  <span className="mt-3 block font-[family-name:var(--font-sora)] text-lg font-semibold leading-snug tracking-[-0.02em] text-[var(--foreground)]">
                     {post.title}
                   </span>
-                  <span className="mt-2.5 block flex-1 text-[15px] leading-relaxed text-[var(--muted-foreground)]">{post.excerpt}</span>
+                  <span className="mt-2.5 line-clamp-3 block flex-1 text-sm leading-relaxed text-[var(--muted-foreground)]">{post.excerpt}</span>
                   <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-text)]">
                     Read article
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -123,6 +125,7 @@ export default function BlogExplorer({ posts }: { posts: BlogCardData[] }) {
             type="button"
             onClick={() => {
               setQuery("");
+              setDebouncedQuery("");
               setCategory("All");
             }}
             className="btn-secondary mt-6 !min-h-11"

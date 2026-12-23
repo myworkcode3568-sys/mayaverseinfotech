@@ -13,6 +13,7 @@ export const blogCategories = [
   "Web Development",
   "Performance Marketing",
   "Creative & Brand Design",
+  "Business & Digital Growth",
 ] as const;
 
 export type BlogCategory = (typeof blogCategories)[number];
@@ -21,6 +22,7 @@ export interface BlogSection {
   id: string;
   heading: string;
   paragraphs: string[];
+  subsections?: { heading: string; text: string }[];
 }
 
 export interface BlogPost {
@@ -37,6 +39,7 @@ export interface BlogPost {
   image: { src: string; alt: string };
   author: { name: string; role: string; initials: string };
   sections: BlogSection[];
+  faqs?: { q: string; a: string }[];
 }
 
 export const blogAuthor = {
@@ -47,7 +50,9 @@ export const blogAuthor = {
 
 const img = (id: string) => `https://images.unsplash.com/photo-${id}?q=80&w=1600&fm=webp&fit=crop`;
 
-export const blogPosts: BlogPost[] = [
+import { growthPosts } from "./blog-growth";
+
+const corePosts: BlogPost[] = [
   {
     slug: "ecommerce-listing-optimization-guide",
     title: "E-Commerce Listing Optimization: The Foundations Behind Consistent Sales",
@@ -111,6 +116,7 @@ export const blogPosts: BlogPost[] = [
     tags: ["Web Design", "Conversion", "User Experience"],
     datePublished: "2026-04-22",
     dateModified: "2026-04-22",
+    featured: true,
     image: {
       src: img("1519389950473-47ba0277781c"),
       alt: "Team working on laptops in a bright office",
@@ -213,7 +219,6 @@ export const blogPosts: BlogPost[] = [
     tags: ["Brand Identity", "Design Systems", "Creative"],
     datePublished: "2026-06-18",
     dateModified: "2026-06-18",
-    featured: true,
     image: {
       src: img("1561070791-2526d30994b5"),
       alt: "Brand design workspace with color swatches and typography samples",
@@ -256,9 +261,20 @@ export const blogPosts: BlogPost[] = [
   },
 ];
 
+/** Core posts plus the Business & Digital Growth series (lib/blog-growth.ts). */
+export const blogPosts: BlogPost[] = [...corePosts, ...growthPosts];
+
 /** Reading time at ~200 words per minute, derived from the article body. */
 export function readingMinutes(post: BlogPost): number {
-  const words = [post.excerpt, ...post.sections.flatMap((s) => [s.heading, ...s.paragraphs])]
+  const words = [
+    post.excerpt,
+    ...post.sections.flatMap((s) => [
+      s.heading,
+      ...s.paragraphs,
+      ...(s.subsections ?? []).flatMap((sub) => [sub.heading, sub.text]),
+    ]),
+    ...(post.faqs ?? []).flatMap((f) => [f.q, f.a]),
+  ]
     .join(" ")
     .split(/\s+/)
     .filter(Boolean).length;
@@ -281,4 +297,5 @@ export const categoryService: Record<BlogCategory, { label: string; href: string
   "Web Development": { label: "Website Development", href: "/services/website-development" },
   "Performance Marketing": { label: "Performance Marketing", href: "/services/performance-marketing" },
   "Creative & Brand Design": { label: "Creative & Brand Design", href: "/services/creative-brand-design" },
+  "Business & Digital Growth": { label: "Digital Growth Services", href: "/services" },
 };

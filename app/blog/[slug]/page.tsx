@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, CalendarDays, ChevronRight, Clock3 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import { blogPosts, categoryService, getBlogPost, readingMinutes, relatedPosts, type BlogPost } from "@/lib/blog";
+import { blogPosts, categoryService, getBlogPost, relatedPosts, type BlogPost } from "@/lib/blog";
 
 const SITE_URL = "https://www.mayaverseinfotech.com";
 
@@ -12,10 +12,6 @@ type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
-}
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" });
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -74,7 +70,6 @@ export default async function BlogArticlePage({ params }: Props) {
   if (!post) notFound();
 
   const url = `${SITE_URL}/blog/${post.slug}`;
-  const minutes = readingMinutes(post);
   const service = categoryService[post.category];
   const related = relatedPosts(post);
   const enc = encodeURIComponent;
@@ -156,14 +151,6 @@ export default async function BlogArticlePage({ params }: Props) {
                     <span className="block text-sm font-semibold text-[var(--foreground)]">{post.author.name}</span>
                     <span className="block text-xs text-[var(--muted-foreground)]">{post.author.role}</span>
                   </span>
-                </p>
-                <p className="flex items-center gap-2 text-sm text-[var(--muted-foreground)]">
-                  <CalendarDays className="h-4 w-4" aria-hidden="true" />
-                  <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time>
-                </p>
-                <p className="flex items-center gap-2 text-sm text-[var(--muted-foreground)]">
-                  <Clock3 className="h-4 w-4" aria-hidden="true" />
-                  {minutes} min read
                 </p>
               </div>
             </div>
@@ -305,8 +292,9 @@ export default async function BlogArticlePage({ params }: Props) {
                   <span className="flex flex-1 flex-col p-6">
                     <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-text)]">{rel.category}</span>
                     <span className="mt-3 block text-lg font-bold leading-snug text-[var(--foreground)]">{rel.title}</span>
-                    <span className="mt-4 text-sm text-[var(--muted-foreground)]">
-                      {formatDate(rel.datePublished)} · {readingMinutes(rel)} min read
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-text)]">
+                      Read article
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>
                   </span>
                 </Link>

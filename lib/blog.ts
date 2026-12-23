@@ -111,6 +111,7 @@ export const blogPosts: BlogPost[] = [
     tags: ["Web Design", "Conversion", "User Experience"],
     datePublished: "2026-04-22",
     dateModified: "2026-04-22",
+    featured: true,
     image: {
       src: img("1519389950473-47ba0277781c"),
       alt: "Team working on laptops in a bright office",
@@ -213,7 +214,6 @@ export const blogPosts: BlogPost[] = [
     tags: ["Brand Identity", "Design Systems", "Creative"],
     datePublished: "2026-06-18",
     dateModified: "2026-06-18",
-    featured: true,
     image: {
       src: img("1561070791-2526d30994b5"),
       alt: "Brand design workspace with color swatches and typography samples",

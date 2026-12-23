@@ -32,7 +32,7 @@ export default function ProcessTimeline() {
             {processSteps.map((step, i) => (
               <Reveal key={step.step} y={16} delay={i * 0.04}>
                 <div className="group relative grid gap-3 py-9 sm:grid-cols-[96px_1fr] sm:gap-6">
-                  <span className="font-[family-name:var(--font-sora)] text-5xl font-bold leading-none tracking-tight text-[var(--foreground)]/[0.08] transition-colors duration-500 ease-industrial group-hover:text-[var(--accent-text)]/80">
+                  <span className="font-[family-name:var(--font-sora)] text-5xl font-bold leading-none tracking-tight text-[var(--foreground)]/[0.15] transition-colors duration-500 ease-industrial group-hover:text-[var(--accent-text)]/70">
                     {step.step}
                   </span>
                   <div>

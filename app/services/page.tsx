@@ -94,9 +94,8 @@ export default function ServicesPage() {
           {processSteps.map((step) => (
             <StaggerItem key={step.step}>
               <div className="h-full rounded-[1.5rem] border border-[var(--line)] bg-[var(--card)] p-6">
-                <span className="font-[family-name:var(--font-sora)] text-3xl font-bold text-[var(--foreground)] opacity-10">{step.step}</span>
-                <p className="mt-4 text-xs font-semibold tracking-[0.18em] text-[var(--accent-text)] uppercase">Step {step.step}</p>
-                <h3 className="mt-3 font-[family-name:var(--font-sora)] text-xl font-semibold text-[var(--foreground)]">{step.title}</h3>
+                <span className="font-[family-name:var(--font-sora)] text-3xl font-bold text-[var(--foreground)] opacity-[0.15]">{step.step}</span>
+                <h3 className="mt-4 font-[family-name:var(--font-sora)] text-xl font-semibold text-[var(--foreground)]">{step.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)]">{step.description}</p>
               </div>
             </StaggerItem>

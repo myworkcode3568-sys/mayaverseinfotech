@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import { FaqList } from "@/components/motion";
 import { blogPosts, categoryService, getBlogPost, relatedPosts, type BlogPost } from "@/lib/blog";
 
 const SITE_URL = "https://www.mayaverseinfotech.com";
@@ -60,6 +61,17 @@ function TocList({ post }: { post: BlogPost }) {
           </a>
         </li>
       ))}
+      {post.faqs && post.faqs.length > 0 && (
+        <li>
+          <a
+            href="#faq"
+            className="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-[15px] font-medium text-[var(--foreground-2)] transition-colors hover:bg-[var(--section)] hover:text-[var(--accent-text)] focus-visible:outline-2 focus-visible:outline-[var(--accent-text)]"
+          >
+            <span className="font-mono text-xs font-bold text-[var(--accent-text)]">FAQ</span>
+            <span>Frequently asked questions</span>
+          </a>
+        </li>
+      )}
     </ol>
   );
 }
@@ -206,6 +218,19 @@ export default async function BlogArticlePage({ params }: Props) {
                   </Reveal>
                 ))}
               </div>
+
+              {post.faqs && post.faqs.length > 0 && (
+                <Reveal>
+                  <section aria-labelledby="faq" className="mt-14">
+                    <h2 id="faq" className="scroll-mt-32 font-[family-name:var(--font-sora)] text-3xl font-bold tracking-[-0.02em] text-[var(--foreground)]">
+                      Frequently asked questions
+                    </h2>
+                    <div className="mt-6 max-w-3xl">
+                      <FaqList items={post.faqs} />
+                    </div>
+                  </section>
+                </Reveal>
+              )}
 
               <div className="mt-14 flex flex-wrap gap-2" aria-label="Article tags">
                 {post.tags.map((tag) => (

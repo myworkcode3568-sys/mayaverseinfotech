@@ -3,7 +3,7 @@ import { PageHero, SectionBlock } from "@/components/page";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Terms & Conditions", description: "Terms and conditions for MayaVerse Infotech website.", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = { title: "Terms & Conditions", description: "Terms and conditions for using the MayaVerse Infotech website, including intellectual property and service information.", alternates: { canonical: "/terms" } };
 
 export default function TermsPage() {
   return (

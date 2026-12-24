@@ -3,7 +3,7 @@ import { PageHero, SectionBlock } from "@/components/page";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy Policy", description: "Privacy policy for MayaVerse Infotech.", alternates: { canonical: "/privacy-policy" } };
+export const metadata: Metadata = { title: "Privacy Policy", description: "How MayaVerse Infotech collects, uses and protects information shared through this website, including contact form submissions.", alternates: { canonical: "/privacy-policy" } };
 
 export default function PrivacyPage() {
   return (

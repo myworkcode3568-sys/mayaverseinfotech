@@ -266,7 +266,7 @@ export const serviceDetails: ServiceDetail[] = [
     heroTitle: "E-commerce growth built to",
     heroAccent: "compound.",
     description:
-      "We manage and optimize your marketplace presence end-to-end - from catalog structure and listing quality to performance strategy - so your brand can scale with clarity.",
+      "End-to-end marketplace management - catalog structure, listing optimization and performance strategy to scale your brand with clarity.",
     outcomes: ["Stronger product visibility", "Better conversion foundations", "Scalable marketplace operations", "A clearer growth system"],
     deliverables: [
       { title: "Account & catalog setup", text: "Structured onboarding, category alignment, and a clean foundation for scalable operations." },
@@ -398,7 +398,7 @@ export const platformDetails: PlatformDetail[] = [
     name: "Amazon",
     logo: "/amazon_dark.svg",
     heroTitle: "Amazon Account Management",
-    description: "Build a stronger Amazon presence with structured catalog management, optimized listings, and a growth strategy designed for one of the world’s largest marketplaces.",
+    description: "Structured Amazon catalog management, optimized listings and growth strategy for one of the world’s largest marketplaces.",
     services: ["Account setup & support", "Listing SEO & optimization", "Catalog management", "PPC & ad strategy support", "Brand storefront direction", "Performance review & growth planning"],
     benefits: ["Clearer product discoverability", "Stronger listing quality", "More structured operations", "A scalable marketplace foundation"],
     faqs: [

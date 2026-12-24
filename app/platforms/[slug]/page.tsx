@@ -22,8 +22,33 @@ export default async function PlatformDetail({ params }: Props) {
   const { slug } = await params;
   const p = platformDetails.find((x) => x.slug === slug);
   if (!p) notFound();
+  const siteUrl = "https://www.mayaverseinfotech.com";
+  const platformUrl = `${siteUrl}/platforms/${p.slug}`;
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Platforms", item: `${siteUrl}/platforms` },
+      { "@type": "ListItem", position: 3, name: p.name, item: platformUrl },
+    ],
+  };
+  const faqJsonLd = p.faqs?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: p.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }
+    : null;
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />}
       <PageHero
         eyebrow="Platform"
         title={<>{p.heroTitle.split(" ").slice(0, -1).join(" ")} <span className="text-[var(--accent-text)]">{p.heroTitle.split(" ").slice(-1)}</span></>}

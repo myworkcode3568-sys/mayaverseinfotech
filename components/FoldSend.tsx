@@ -1,6 +1,6 @@
 'use client';
 import { useState, useRef, useEffect, type CSSProperties } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export interface FoldSendProps {
   onSend?: () => void | Promise<void>;

@@ -6,7 +6,7 @@ import PortfolioGrid from "@/components/PortfolioGrid";
 
 export const metadata: Metadata = {
   title: "Portfolio",
-  description: "Selected work and case studies showing how MayaVerse builds digital systems for growth.",
+  description: "Selected work and case studies showing how MayaVerse builds digital systems for growth across marketplaces, websites, marketing and brand design.",
   alternates: { canonical: "/portfolio" },
 };
 

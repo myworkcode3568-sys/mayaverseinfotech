@@ -19,7 +19,7 @@ const manrope = Manrope({
 
 const siteUrl = "https://www.mayaverseinfotech.com";
 const description =
-  "MayaVerse Infotech combines creativity, technology, and marketplace intelligence to turn businesses into high-performing digital brands. E-commerce growth, web development, digital marketing & more.";
+  "MayaVerse Infotech combines creativity, technology and marketplace intelligence to turn businesses into high-performing digital brands.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -61,10 +61,34 @@ export const metadata: Metadata = {
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
   name: "MayaVerse Infotech",
   url: siteUrl,
+  description:
+    "MayaVerse Infotech is a digital growth agency combining creativity, technology and marketplace intelligence to turn businesses into high-performing digital brands.",
+  logo: `${siteUrl}/mayaverse_logo.png`,
   email: "mayaverseinfotechofficial@gmail.com",
   telephone: "+917424992262",
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: "mayaverseinfotechofficial@gmail.com",
+    telephone: "+917424992262",
+    contactType: "customer service",
+    areaServed: "IN",
+    availableLanguage: ["en"],
+  },
+  knowsAbout: [
+    "E-Commerce Growth & Marketplace Management",
+    "Website Development",
+    "Performance Marketing",
+    "Creative & Brand Design",
+    "Amazon Account Management",
+    "Etsy Management",
+    "Walmart Marketplace Management",
+    "eBay Management",
+    "Meesho Seller Management",
+    "Flipkart Seller Management",
+  ],
   address: {
     "@type": "PostalAddress",
     streetAddress: "Office No. 26, Ground Floor, Ostwal Plaza 1, Airport Road, Sundarwas Main Rd",
@@ -77,6 +101,16 @@ const orgJsonLd = {
     "https://instagram.com/mayaverseinfotech",
     "https://www.linkedin.com/company/mayaverse-infotech-private-limited/",
   ],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "MayaVerse Infotech",
+  alternateName: "MayaVerse Infotech - Where Digital Meets Domination",
+  url: siteUrl,
+  inLanguage: "en-IN",
+  publisher: { "@id": `${siteUrl}/#organization` },
 };
 
 export default function RootLayout({
@@ -107,6 +141,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </body>
     </html>

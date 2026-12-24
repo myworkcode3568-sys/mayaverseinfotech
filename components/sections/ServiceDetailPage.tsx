@@ -6,8 +6,44 @@ import { FaqList } from "@/components/motion";
 import type { ServiceDetail } from "@/lib/content";
 
 export default function ServiceDetailPage({ service }: { service: ServiceDetail }) {
+  const siteUrl = "https://www.mayaverseinfotech.com";
+  const serviceUrl = `${siteUrl}/services/${service.slug}`;
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: service.description,
+    url: serviceUrl,
+    provider: { "@id": `${siteUrl}/#organization`, "@type": "Organization", name: "MayaVerse Infotech", url: siteUrl },
+    areaServed: ["India", "Worldwide"],
+    serviceType: service.title,
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${siteUrl}/services` },
+      { "@type": "ListItem", position: 3, name: service.title, item: serviceUrl },
+    ],
+  };
+  const faqJsonLd = service.faqs?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: service.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }
+    : null;
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />}
       <PageHero
         eyebrow={service.eyebrow}
         title={<>{service.heroTitle} <span className="text-[var(--accent-text)]">{service.heroAccent}</span></>}

@@ -75,12 +75,63 @@ export default function ContactForm() {
   async function submitEnquiry(): Promise<void> {
     if (inFlight.current) throw new Error("already sending");
     setServerMsg("");
+    // Honeypot: silently pretend success for bots.
+    if (values.companyWebsite.trim().length > 0) return;
     const next = validate(values);
     setErrors(next);
     if (Object.keys(next).length > 0) throw new Error("Please fix the highlighted fields.");
     inFlight.current = true;
     setStatus("submitting");
     try {
+      const clientKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+
+      if (clientKey) {
+        // Web3Forms free plan: submit directly from the browser.
+        const formData = new FormData();
+        formData.append("access_key", clientKey);
+        formData.append("name", values.fullName.trim());
+        formData.append("email", values.email.trim());
+        formData.append("phone", values.phone.trim());
+        formData.append("subject", `New enquiry from ${values.fullName.trim()} - ${values.service} | MayaVerse Infotech`);
+        if (values.businessName.trim()) formData.append("business_name", values.businessName.trim());
+        if (values.website.trim()) formData.append("website", values.website.trim());
+        formData.append("service", values.service);
+        if (values.budget) formData.append("budget", values.budget);
+        formData.append(
+          "message",
+          [
+            values.details.trim(),
+            "",
+            `Name: ${values.fullName.trim()}`,
+            values.businessName.trim() ? `Business: ${values.businessName.trim()}` : "",
+            `Email: ${values.email.trim()}`,
+            `Phone: ${values.phone.trim()}`,
+            values.website.trim() ? `Website: ${values.website.trim()}` : "",
+            `Service: ${values.service}`,
+            values.budget ? `Budget: ${values.budget}` : "",
+          ]
+            .filter(Boolean)
+            .join("\n")
+        );
+        let res: Response;
+        try {
+          res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: formData });
+        } catch {
+          setStatus("error");
+          setServerMsg("Network error. Please check your connection and try again.");
+          throw new Error("Network error. Please check your connection and try again.");
+        }
+        const data = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
+        if (!res.ok || !data.success) {
+          const msg = data?.message || "Something went wrong. Please try again or email us directly.";
+          setStatus("error");
+          setServerMsg(msg);
+          throw new Error(msg);
+        }
+        return;
+      }
+
+      // Fallback: server route (requires a server-side key/provider).
       let res: Response;
       try {
         res = await fetch("/api/contact", {

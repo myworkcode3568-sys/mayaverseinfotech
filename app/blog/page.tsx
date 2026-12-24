@@ -46,8 +46,26 @@ export default function BlogPage() {
   const featured = blogPosts.filter((p) => p.featured);
   const cards = blogPosts.map(toCardData);
 
+  const blogJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "MayaVerse Infotech Blog",
+    description:
+      "Practical guides on e-commerce growth, web development, performance marketing, brand design and digital business growth.",
+    url: "https://www.mayaverseinfotech.com/blog",
+    inLanguage: "en-IN",
+    publisher: { "@id": "https://www.mayaverseinfotech.com/#organization" },
+    blogPost: blogPosts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.title,
+      url: `https://www.mayaverseinfotech.com/blog/${p.slug}`,
+      datePublished: p.datePublished,
+    })),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }} />
       <section className="pt-[132px] sm:pt-[148px]">
         <div className="container-shell">
           <Reveal>

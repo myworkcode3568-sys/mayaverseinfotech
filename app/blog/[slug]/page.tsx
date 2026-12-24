@@ -20,8 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getBlogPost(slug);
   if (!post) return {};
   const url = `${SITE_URL}/blog/${post.slug}`;
+  // Shortened <title> for very long headlines (on-page H1 stays unchanged).
+  const shortTitles: Record<string, string> = {
+    "ecommerce-listing-optimization-guide": "E-Commerce Listing Optimization Guide | MayaVerse Infotech",
+    "complete-guide-growing-business-online-2027": "Growing Your Business Online in 2027 | MayaVerse Infotech",
+  };
   return {
-    title: post.title,
+    title: shortTitles[post.slug] ? { absolute: shortTitles[post.slug] } : post.title,
     description: post.description,
     keywords: post.tags,
     alternates: { canonical: `/blog/${post.slug}` },
@@ -117,6 +122,18 @@ export default async function BlogArticlePage({ params }: Props) {
     ],
   };
 
+  const faqJsonLd = post.faqs?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: post.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }
+    : null;
+
   const shareLinks = [
     { label: "Share on X", href: `https://twitter.com/intent/tweet?text=${enc(post.title)}&url=${enc(url)}` },
     { label: "Share on LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}` },
@@ -127,6 +144,7 @@ export default async function BlogArticlePage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />}
 
       <article className="pt-[120px] sm:pt-[132px]">
         <div className="container-shell">

@@ -8,6 +8,7 @@ import PortfolioPreview from "@/components/sections/PortfolioPreview";
 import ProcessTimeline from "@/components/sections/ProcessTimeline";
 import HomeFaq from "@/components/sections/HomeFaq";
 import FinalCTA from "@/components/sections/FinalCTA";
+import { serviceDetails } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "MayaVerse Infotech - Where Digital Meets Domination",
@@ -23,8 +24,19 @@ export const metadata: Metadata = {
  * Content from the live site, unchanged. Oversized sections trimmed.
  */
 export default function HomePage() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: serviceDetails[0].faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <Hero />
       <Trusted />
       <AboutEditorial />

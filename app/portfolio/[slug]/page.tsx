@@ -23,8 +23,20 @@ export default async function CaseStudyPage({ params }: Props) {
   const i = caseStudies.findIndex((x) => x.slug === c.slug);
   const next = caseStudies[(i + 1) % caseStudies.length];
 
+  const siteUrl = "https://www.mayaverseinfotech.com";
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Portfolio", item: `${siteUrl}/portfolio` },
+      { "@type": "ListItem", position: 3, name: c.title, item: `${siteUrl}/portfolio/${c.slug}` },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <section className="relative overflow-hidden pt-[128px] sm:pt-[140px]">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 grid-line-bg opacity-40" />

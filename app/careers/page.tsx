@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Careers",
-  description: "Join MayaVerse Infotech and build your career in the digital growth ecosystem.",
+  description: "Join MayaVerse Infotech and build your career in the digital growth ecosystem - current openings across e-commerce, marketing, web and operations.",
   alternates: { canonical: "/careers" },
 };
 

@@ -57,7 +57,7 @@ const corePosts: BlogPost[] = [
     slug: "ecommerce-listing-optimization-guide",
     title: "E-Commerce Listing Optimization: The Foundations Behind Consistent Sales",
     description:
-      "Learn the listing optimization foundations that improve marketplace visibility, conversion and profitable scale: catalog structure, buyer-intent keywords, content and imagery.",
+      "Listing optimization foundations for marketplace visibility, conversion and profitable scale: catalog structure, buyer-intent keywords, content and images.",
     excerpt:
       "Before scaling spend or expanding your catalog, fix the listing foundations. Here is the order we work in and why it matters.",
     category: "E-Commerce",

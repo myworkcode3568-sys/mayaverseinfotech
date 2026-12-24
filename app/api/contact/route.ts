@@ -57,7 +57,55 @@ export async function POST(request: Request) {
     receivedAt: new Date().toISOString(),
   };
 
-  // Production integration point: forward to CRM/email service via env-configured webhook.
+  // Email delivery via Web3Forms when WEB3FORMS_ACCESS_KEY is configured.
+  // The key stays server-side in .env.local / hosting env vars (never in source).
+  const web3Key = process.env.WEB3FORMS_ACCESS_KEY?.trim();
+  if (web3Key) {
+    try {
+      const formData = new FormData();
+      formData.append("access_key", web3Key);
+      formData.append("name", fullName);
+      formData.append("email", email);
+      formData.append("phone", phone);
+      formData.append("subject", `New enquiry from ${fullName} - ${service} | MayaVerse Infotech`);
+      if (businessName) formData.append("business_name", businessName);
+      if (website) formData.append("website", website);
+      formData.append("service", service);
+      if (budget) formData.append("budget", budget);
+      formData.append(
+        "message",
+        [
+          details,
+          "",
+          `Name: ${fullName}`,
+          businessName ? `Business: ${businessName}` : "",
+          `Email: ${email}`,
+          `Phone: ${phone}`,
+          website ? `Website: ${website}` : "",
+          `Service: ${service}`,
+          budget ? `Budget: ${budget}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n")
+      );
+
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
+      if (!res.ok || !data.success) {
+        console.error("Web3Forms submit failed", res.status, data?.message);
+        return NextResponse.json({ ok: false, error: "Could not submit right now. Please email us directly." }, { status: 502 });
+      }
+    } catch (err) {
+      console.error("Web3Forms submit error", err);
+      return NextResponse.json({ ok: false, error: "Could not submit right now. Please email us directly." }, { status: 502 });
+    }
+    return NextResponse.json({ ok: true });
+  }
+
+  // Fallback: forward to a CRM/email service via env-configured webhook.
   const webhook = process.env.CONTACT_WEBHOOK_URL;
   if (webhook) {
     try {
